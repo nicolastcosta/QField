@@ -15,6 +15,7 @@ set(VCPKG_MAKE_BUILD_TRIPLET "--host=x86_64-linux-android")
 set(VCPKG_CMAKE_CONFIGURE_OPTIONS -DANDROID_ABI=x86_64)
 set(VCPKG_CMAKE_SYSTEM_VERSION 28)
 set(ANDROID_SDK_ROOT $ENV{ANDROID_SDK_ROOT})
+set(ENV{ANDROID_HOME} "${ANDROID_SDK_ROOT}")
 
 set(VCPKG_CXX_FLAGS "-fstack-protector-strong")
 set(VCPKG_C_FLAGS "-fstack-protector-strong")

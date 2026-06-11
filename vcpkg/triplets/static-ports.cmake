@@ -11,4 +11,5 @@ set(STATIC_PORTS
     qca # OSSL plugin not discovered unless static
     qgis
     poppler
+    openssl
 )

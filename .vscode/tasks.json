@@ -1,0 +1,123 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "env": {
+      "ANDROID_HOME": "${env:LOCALAPPDATA}\\Android\\Sdk",
+      "ANDROID_SDK_ROOT": "${env:LOCALAPPDATA}\\Android\\Sdk",
+      "ANDROID_NDK_HOME": "${env:LOCALAPPDATA}\\Android\\Sdk\\ndk\\29.0.14206865",
+      "JAVA_HOME": "C:\\Program Files\\Android\\Android Studio\\jbr",
+      "QFIELD_BUILD_DIR": "C:\\qfb\\x64",
+      "Path": "C:\\Program Files\\CMake\\bin;${env:LOCALAPPDATA}\\Android\\Sdk\\platform-tools;${env:LOCALAPPDATA}\\Android\\Sdk\\emulator;${env:LOCALAPPDATA}\\Android\\Sdk\\cmdline-tools\\latest\\bin;${env:LOCALAPPDATA}\\Android\\Sdk\\cmake\\3.31.6\\bin;C:\\Program Files\\Android\\Android Studio\\jbr\\bin;${env:Path}"
+    }
+  },
+  "tasks": [
+    {
+      "label": "QField: Start Emulator",
+      "type": "shell",
+      "command": "& \"$env:ANDROID_SDK_ROOT\\emulator\\emulator.exe\" -avd QField_Pixel_9_API_36",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "new",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "QField: Build APK",
+      "type": "shell",
+      "command": "cmake.exe --build \"$env:QFIELD_BUILD_DIR\" --target qfield_make_apk",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$gcc",
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "QField: Install APK",
+      "type": "shell",
+      "command": "& \"$env:ANDROID_SDK_ROOT\\platform-tools\\adb.exe\" install -r \"$env:QFIELD_BUILD_DIR\\src\\app\\android-build\\qfield.apk\"",
+      "dependsOn": "QField: Build APK",
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "QField: Launch App",
+      "type": "shell",
+      "command": "& \"$env:ANDROID_SDK_ROOT\\platform-tools\\adb.exe\" shell am start -n ch.opengis.qfield_debug/.QFieldActivity",
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "QField: Build + Install + Launch",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "QField: Build APK",
+        "QField: Install APK",
+        "QField: Launch App"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "QField: Start LLDB Server",
+      "type": "shell",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File '${workspaceFolder}\\.vscode\\start-qfield-lldb.ps1'",
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "QField: Prepare C++ Debug",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "QField: Build + Install + Launch",
+        "QField: Start LLDB Server"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "QField: Cleanup C++ Debug",
+      "type": "shell",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File '${workspaceFolder}\\.vscode\\cleanup-qfield-lldb.ps1'",
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "silent"
+      }
+    },
+    {
+      "label": "QField: Logcat",
+      "type": "shell",
+      "command": "& \"$env:ANDROID_SDK_ROOT\\platform-tools\\adb.exe\" logcat | Select-String 'qml|QML|qfield|QField|ch.opengis'",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "new",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "QField: Clear Logcat",
+      "type": "shell",
+      "command": "& \"$env:ANDROID_SDK_ROOT\\platform-tools\\adb.exe\" logcat -c",
+      "problemMatcher": []
+    },
+    {
+      "label": "QField: Show PID",
+      "type": "shell",
+      "command": "& \"$env:ANDROID_SDK_ROOT\\platform-tools\\adb.exe\" shell pidof ch.opengis.qfield_debug",
+      "problemMatcher": []
+    }
+  ]
+}

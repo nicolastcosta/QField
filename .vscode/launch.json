@@ -1,0 +1,78 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "QField: Build + Install + Launch + Attach C++ (CodeLLDB)",
+      "type": "lldb",
+      "request": "custom",
+      "preLaunchTask": "QField: Prepare C++ Debug",
+      "postDebugTask": "QField: Cleanup C++ Debug",
+      "stopOnEntry": false,
+      "breakpointMode": "file",
+      "targetCreateCommands": [
+        "target create C:/qfb/x64/android-build/lib/libqfield_x86_64.so"
+      ],
+      "processCreateCommands": [
+        "gdb-remote 127.0.0.1:5039"
+      ],
+      "postRunCommands": [
+        "command source C:/qfb/x64/qfield-lldb-runtime.txt",
+        "process handle SIGSTOP -s false -n false -p true",
+        "process handle SIGCHLD -s false -n false -p true",
+        "process handle SIGBUS -s false -n false -p true"
+      ],
+      "preTerminateCommands": [
+        "process detach"
+      ]
+    },
+    {
+      "name": "QField: Attach Only - Running App (CodeLLDB)",
+      "type": "lldb",
+      "request": "custom",
+      "preLaunchTask": "QField: Start LLDB Server",
+      "postDebugTask": "QField: Cleanup C++ Debug",
+      "stopOnEntry": false,
+      "breakpointMode": "file",
+      "targetCreateCommands": [
+        "target create C:/qfb/x64/android-build/lib/libqfield_x86_64.so"
+      ],
+      "processCreateCommands": [
+        "gdb-remote 127.0.0.1:5039"
+      ],
+      "postRunCommands": [
+        "command source C:/qfb/x64/qfield-lldb-runtime.txt",
+        "process handle SIGSTOP -s false -n false -p true",
+        "process handle SIGCHLD -s false -n false -p true",
+        "process handle SIGBUS -s false -n false -p true"
+      ],
+      "preTerminateCommands": [
+        "process detach"
+      ]
+    },
+    {
+      "name": "QField: Attach Only - Break on Cloud Sign In",
+      "type": "lldb",
+      "request": "custom",
+      "preLaunchTask": "QField: Start LLDB Server",
+      "postDebugTask": "QField: Cleanup C++ Debug",
+      "stopOnEntry": false,
+      "breakpointMode": "file",
+      "targetCreateCommands": [
+        "target create C:/qfb/x64/android-build/lib/libqfield_x86_64.so",
+        "breakpoint set -n 'QFieldCloudConnection::login(QString const&)'"
+      ],
+      "processCreateCommands": [
+        "gdb-remote 127.0.0.1:5039"
+      ],
+      "postRunCommands": [
+        "command source C:/qfb/x64/qfield-lldb-runtime.txt",
+        "process handle SIGSTOP -s false -n false -p true",
+        "process handle SIGCHLD -s false -n false -p true",
+        "process handle SIGBUS -s false -n false -p true"
+      ],
+      "preTerminateCommands": [
+        "process detach"
+      ]
+    }
+  ]
+}

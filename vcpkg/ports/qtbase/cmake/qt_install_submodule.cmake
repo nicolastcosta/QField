@@ -11,11 +11,22 @@ endif()
 if(VCPKG_TARGET_IS_ANDROID)
     # ANDROID_HOME: canonical SDK environment variable
     # ANDROID_SDK_ROOT: legacy qtbase triplet variable
+    set(JAVA_HOME_PATH "$ENV{JAVA_HOME}")
+    if(JAVA_HOME_PATH STREQUAL "" AND EXISTS "C:/Program Files/Android/Android Studio/jbr/bin/java.exe")
+        set(JAVA_HOME_PATH "C:/Program Files/Android/Android Studio/jbr")
+    endif()
     if(NOT ANDROID_SDK_ROOT)
-        if("$ENV{ANDROID_HOME}" STREQUAL "")
-            message(FATAL_ERROR "${PORT} requires environment variable ANDROID_HOME to be set.")
+        if(NOT "$ENV{ANDROID_HOME}" STREQUAL "")
+            set(ANDROID_SDK_ROOT "$ENV{ANDROID_HOME}")
+        elseif(NOT "$ENV{ANDROID_SDK_ROOT}" STREQUAL "")
+            set(ANDROID_SDK_ROOT "$ENV{ANDROID_SDK_ROOT}")
+        else()
+            message(FATAL_ERROR "${PORT} requires ANDROID_HOME or ANDROID_SDK_ROOT to point to the Android SDK.")
         endif()
-        set(ANDROID_SDK_ROOT "$ENV{ANDROID_HOME}")
+        set(ENV{ANDROID_HOME} "${ANDROID_SDK_ROOT}")
+    endif()
+    if(EXISTS "${JAVA_HOME_PATH}/bin/java.exe")
+        set(ENV{JAVA_HOME} "${JAVA_HOME_PATH}")
     endif()
 endif()
 
@@ -144,6 +155,15 @@ function(qt_cmake_configure)
 
     if(VCPKG_TARGET_IS_ANDROID)
         list(APPEND _qarg_OPTIONS "-DANDROID_SDK_ROOT=${ANDROID_SDK_ROOT}")
+        if(EXISTS "${JAVA_HOME_PATH}/bin/java.exe")
+            list(APPEND _qarg_OPTIONS
+                "-DJava_JAVA_EXECUTABLE:FILEPATH=${JAVA_HOME_PATH}/bin/java.exe"
+                "-DJava_JAVAC_EXECUTABLE:FILEPATH=${JAVA_HOME_PATH}/bin/javac.exe"
+                "-DJava_JAR_EXECUTABLE:FILEPATH=${JAVA_HOME_PATH}/bin/jar.exe"
+                "-DJava_JAVADOC_EXECUTABLE:FILEPATH=${JAVA_HOME_PATH}/bin/javadoc.exe"
+                "-DJava_JAVAH_EXECUTABLE:FILEPATH=${JAVA_HOME_PATH}/bin/javac.exe"
+            )
+        endif()
     endif()
 
     if(NOT PORT MATCHES "qtbase")

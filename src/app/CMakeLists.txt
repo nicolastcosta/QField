@@ -62,6 +62,10 @@ find_package(
   COMPONENTS Core5Compat
   REQUIRED)
 
+if(ANDROID)
+  qt_policy(SET QTP0002 NEW)
+endif()
+
 function(create_executable)
   cmake_parse_arguments(exe "" "TARGET" "EXTRA_ARGS" "" ${ARGN})
 
@@ -72,10 +76,15 @@ function(create_executable)
 
   if(ANDROID)
     qt_add_executable(${exe_TARGET} ${QFIELD_SOURCES})
+    set_property(
+      TARGET ${exe_TARGET} PROPERTY RUNTIME_OUTPUT_DIRECTORY
+                                    "${CMAKE_BINARY_DIR}/android-build/bin")
     set_property(TARGET ${exe_TARGET} PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
                                                ${ANDROID_PACKAGE_SOURCE_DIR})
-    set_property(TARGET ${exe_TARGET} PROPERTY QT_QML_IMPORT_PATH
-                                               $ENV{Qt6_DIR}/qml)
+    set_property(
+      TARGET ${exe_TARGET}
+      PROPERTY QT_QML_IMPORT_PATH
+               "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/Qt6/qml")
     set_property(TARGET ${exe_TARGET} PROPERTY QT_QML_ROOT_PATH
                                                ${CMAKE_SOURCE_DIR}/src/qml)
 
