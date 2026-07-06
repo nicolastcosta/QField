@@ -1,4 +1,4 @@
-site_name: "QField API Documentation"
+site_name: "Apropria API Documentation"
 
 theme:
   name: material
@@ -24,7 +24,7 @@ plugins:
   - search
   - mkdoxy:
       projects:
-        QField:
+        Apropria:
           src-dirs: ./src/
           full-doc: True
           doxy-cfg:
@@ -37,8 +37,8 @@ plugins:
 nav:
   - Home: index.md
   - Code Snippets: snippets.md
-  - C++ Classes: QField/group__core.md
-  - QML Items: QField/group__qml.md
+  - C++ Classes: Apropria/group__core.md
+  - QML Items: Apropria/group__qml.md
 
 markdown_extensions:
   - attr_list

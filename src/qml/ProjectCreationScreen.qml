@@ -43,7 +43,7 @@ Page {
       spacing: 10
 
       Label {
-        text: qsTr("This page will guide you through the creation of a simple project through simple configuration toggles. For more advanced needs, we advise you to create projects in QGIS using QFieldSync.")
+        text: qsTr("This page will guide you through the creation of a simple project through simple configuration toggles. For more advanced needs, we advise you to create projects in QGIS using ApropriaSync.")
         font: Theme.defaultFont
         color: Theme.mainTextColor
         wrapMode: Text.WordWrap
@@ -442,7 +442,7 @@ Page {
           width: parent.width
 
           Label {
-            text: qsTr("QFieldCloud allows to synchronize and merge the data collected by your team in %1. From small individual projects to large data collection campaigns. ").arg(appName) + "<a href=\"https://qfield.cloud/\">" + qsTr("Learn more about QFieldCloud here") + "</a>."
+            text: qsTr("Apropria Cloud allows to synchronize and merge the data collected by your team in %1. From small individual projects to large data collection campaigns. ").arg(appName) + "<a href=\"https://qfield.cloud/\">" + qsTr("Learn more about Apropria Cloud here") + "</a>."
             font: Theme.defaultFont
             color: Theme.secondaryTextColor
             wrapMode: Text.WordWrap

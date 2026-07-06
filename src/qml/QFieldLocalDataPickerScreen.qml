@@ -523,7 +523,7 @@ Page {
         height: enabled ? 48 : 0
         leftPadding: Theme.menuItemLeftPadding
 
-        text: qsTr("Push to QFieldCloud")
+        text: qsTr("Push to Apropria Cloud")
         onTriggered: {
           pushFilesToQFieldCloudConnection.enabled = true;
           pushFilesToQFieldCloudConnection.sendingMultiple = true;
@@ -919,7 +919,7 @@ Page {
         height: enabled ? 48 : 0
         leftPadding: Theme.menuItemLeftPadding
 
-        text: qsTr("Push file(s) to QFieldCloud")
+        text: qsTr("Push file(s) to Apropria Cloud")
         onTriggered: {
           var fileNames = [];
           for (let i = 0; i < table.selectedList.length; ++i) {
@@ -933,7 +933,7 @@ Page {
             pushFilesToQFieldCloudConnection.enabled = true;
             QFieldCloudUtils.addPendingAttachments(cloudConnection.userInformation.username, QFieldCloudUtils.getProjectId(table.model.currentPath), fileNames, cloudConnection, true);
           } else {
-            displayToast(qsTr("Please select one or more files to push to QFieldCloud."));
+            displayToast(qsTr("Please select one or more files to push to Apropria Cloud."));
           }
         }
       }
@@ -975,11 +975,11 @@ Page {
     function onPendingAttachmentsAdded() {
       platformUtilities.uploadPendingAttachments(cloudConnection);
       if (pushFilesToQFieldCloudConnection.sendingMultiple) {
-        displayToast(qsTr("‘%1’ is being uploaded to QFieldCloud").arg(FileUtils.fileName(itemMenu.itemPath)));
+        displayToast(qsTr("‘%1’ is being uploaded to Apropria Cloud").arg(FileUtils.fileName(itemMenu.itemPath)));
         pushFilesToQFieldCloudConnection.sendingMultiple = false;
       } else {
         localFilesModel.clearSelection();
-        displayToast(qsTr("Items being uploaded to QFieldCloud"));
+        displayToast(qsTr("Items being uploaded to Apropria Cloud"));
       }
       pushFilesToQFieldCloudConnection.enabled = false;
     }

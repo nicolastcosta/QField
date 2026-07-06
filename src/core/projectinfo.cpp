@@ -230,7 +230,7 @@ void ProjectInfo::saveLayerStyle( QgsMapLayer *layer )
   if ( mFilePath.isEmpty() || !layer )
     return;
 
-  const bool isDataset = QgsProject::instance()->readBoolEntry( QStringLiteral( "QField" ), QStringLiteral( "isDataset" ), false );
+  const bool isDataset = QgsProject::instance()->readBoolEntry( QStringLiteral( "Apropria" ), QStringLiteral( "isDataset" ), false );
 
   // Prefix id with :: to avoid loss of slash on linux paths
   QString id( QStringLiteral( "::" ) );
@@ -258,7 +258,7 @@ void ProjectInfo::saveLayerTreeState()
   if ( mFilePath.isEmpty() || !mLayerTree )
     return;
 
-  const bool isDataset = QgsProject::instance()->readBoolEntry( QStringLiteral( "QField" ), QStringLiteral( "isDataset" ), false );
+  const bool isDataset = QgsProject::instance()->readBoolEntry( QStringLiteral( "Apropria" ), QStringLiteral( "isDataset" ), false );
   if ( !isDataset )
   {
     QgsMapThemeCollection mapCollection( QgsProject::instance() );
@@ -347,7 +347,7 @@ void ProjectInfo::saveLayerSnappingConfiguration( QgsMapLayer *layer )
   QgsSnappingConfig config = QgsProject::instance()->snappingConfig();
   QgsSnappingConfig::IndividualLayerSettings layerConfig = config.individualLayerSettings( vlayer );
 
-  const bool isDataset = QgsProject::instance()->readBoolEntry( QStringLiteral( "QField" ), QStringLiteral( "isDataset" ), false );
+  const bool isDataset = QgsProject::instance()->readBoolEntry( QStringLiteral( "Apropria" ), QStringLiteral( "isDataset" ), false );
 
   // Prefix id with :: to avoid loss of slash on linux paths
   QString id( QStringLiteral( "::" ) );
@@ -383,7 +383,7 @@ void ProjectInfo::saveLayerRememberedFields( QgsMapLayer *layer )
     rememberedFields.insert( fields.at( i ).name(), config.reuseLastValuePolicy( i ) == Qgis::AttributeFormReuseLastValuePolicy::AllowedDefaultOn );
   }
 
-  const bool isDataset = QgsProject::instance()->readBoolEntry( QStringLiteral( "QField" ), QStringLiteral( "isDataset" ), false );
+  const bool isDataset = QgsProject::instance()->readBoolEntry( QStringLiteral( "Apropria" ), QStringLiteral( "isDataset" ), false );
 
   // Prefix id with :: to avoid loss of slash on linux paths
   QString id( QStringLiteral( "::" ) );
@@ -498,7 +498,7 @@ void ProjectInfo::restoreSettings( QString &projectFilePath, QgsProject *project
   QStringList ids = settings.childGroups();
   if ( !ids.isEmpty() )
   {
-    const bool isDataset = project->readBoolEntry( QStringLiteral( "QField" ), QStringLiteral( "isDataset" ), false );
+    const bool isDataset = project->readBoolEntry( QStringLiteral( "Apropria" ), QStringLiteral( "isDataset" ), false );
     const QList<QgsMapLayer *> mapLayers = isDataset ? project->layerStore()->mapLayers().values() : QList<QgsMapLayer *>();
 
     for ( QString id : std::as_const( ids ) )
@@ -543,7 +543,7 @@ void ProjectInfo::restoreSettings( QString &projectFilePath, QgsProject *project
   ids = settings.childGroups();
   if ( !ids.isEmpty() )
   {
-    const bool isDataset = project->readBoolEntry( QStringLiteral( "QField" ), QStringLiteral( "isDataset" ), false );
+    const bool isDataset = project->readBoolEntry( QStringLiteral( "Apropria" ), QStringLiteral( "isDataset" ), false );
     const QList<QgsMapLayer *> mapLayers = isDataset ? project->layerStore()->mapLayers().values() : QList<QgsMapLayer *>();
 
     for ( QString id : std::as_const( ids ) )
@@ -613,7 +613,7 @@ void ProjectInfo::restoreSettings( QString &projectFilePath, QgsProject *project
     ids = settings.childGroups();
     if ( !ids.isEmpty() )
     {
-      const bool isDataset = project->readBoolEntry( QStringLiteral( "QField" ), QStringLiteral( "isDataset" ), false );
+      const bool isDataset = project->readBoolEntry( QStringLiteral( "Apropria" ), QStringLiteral( "isDataset" ), false );
       const QList<QgsMapLayer *> mapLayers = isDataset ? project->layerStore()->mapLayers().values() : QList<QgsMapLayer *>();
 
       for ( QString id : std::as_const( ids ) )

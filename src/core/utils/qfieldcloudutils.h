@@ -117,7 +117,7 @@ Q_DECLARE_METATYPE( CloudSubscriptionInformation )
 /**
  * \ingroup core
  *
- * Holds whitelabeling information advertised by a QFieldCloud server, such as the
+ * Holds whitelabeling information advertised by a Apropria Cloud server, such as the
  * displayed site title and branding assets.
  */
 struct CloudWhitelabelInformation
@@ -170,7 +170,7 @@ Q_DECLARE_METATYPE( CloudWhitelabelInformation )
 /**
  * \ingroup core
  *
- * Public information about a QFieldCloud server, including whitelabel
+ * Public information about a Apropria Cloud server, including whitelabel
  * branding and the new-user signup URL.
  */
 struct CloudServerInformation
@@ -305,7 +305,7 @@ class QFieldCloudUtils : public QObject
 
     /**
      * Returns the URL for managing the subscription for a given \a plan, \a serverUrl, and \a username.
-     * Returns an empty string if the server is not the default QFieldCloud server or if the \a projectOwner does not match the \a username.
+     * Returns an empty string if the server is not the default Apropria Cloud server or if the \a projectOwner does not match the \a username.
      */
     Q_INVOKABLE static QString subscriptionManagementUrl( const QString &serverUrl, const QString &plan, const QString &projectOwner, const QString &username );
 

@@ -1,6 +1,6 @@
 $androidSdk = if ($env:ANDROID_SDK_ROOT) { $env:ANDROID_SDK_ROOT } else { Join-Path $env:LOCALAPPDATA "Android\Sdk" }
 $adb = Join-Path $androidSdk "platform-tools\adb.exe"
-$package = "ch.opengis.qfield_debug"
+$package = "ch.opengis.apropria"
 
 $pidText = (& $adb shell pidof $package | Out-String).Trim()
 $existingForward = & $adb forward --list | Select-String "tcp:5039"
@@ -15,3 +15,4 @@ if ($pidText) {
 }
 
 Write-Host "Sessao LLDB limpa; processo QField retomado."
+

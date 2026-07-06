@@ -15,8 +15,8 @@
     <string name="loading">Ielādē</string>
     <string name="select_project">Atlasi QGIS projektu vai datu kopu</string>
     <string name="recent_projects">Nesenie projekti un datu kopas</string>
-    <string name="rate_title">Novērtē QField</string>
-    <string name="rate_message">Ja jums patīk izmantot QField, lūdzu, veltiet nedaudz laika, lai to novērtētu. Paldies par atbalstu!</string>
+    <string name="rate_title">Novērtē Apropria</string>
+    <string name="rate_message">Ja jums patīk izmantot Apropria, lūdzu, veltiet nedaudz laika, lai to novērtētu. Paldies par atbalstu!</string>
     <string name="rate_now">Novērtēt</string>
     <string name="remind_later">Atgādini man vēlāk</string>
     <string name="no_thanks">Nē, paldies!</string>
@@ -52,10 +52,10 @@
     <string name="storage_information_title">Informācija par krātuvi</string>
     <string name="storage_information_view">Rādīt dokumentāciju</string>
     <string name="storage_information_dismiss">Izlasīšu vēlāk</string>
-    <string name="import_project_wait">Lūdzu, uzgaidiet, kamēr QField importē projektu</string>
-    <string name="import_dataset_wait">Lūdzu, uzgaidiet, kamēr QField importē datu kopu(as)</string>
-    <string name="update_project_wait">Lūdzu, uzgaidiet, kamēr QField atjaunina lokālo projektu</string>
-    <string name="upload_pending_attachments">Pašlaik augšupielādē pielikumus QFieldCloud</string>
+    <string name="import_project_wait">Lūdzu, uzgaidiet, kamēr Apropria importē projektu</string>
+    <string name="import_dataset_wait">Lūdzu, uzgaidiet, kamēr Apropria importē datu kopu(as)</string>
+    <string name="update_project_wait">Lūdzu, uzgaidiet, kamēr Apropria atjaunina lokālo projektu</string>
+    <string name="upload_pending_attachments">Pašlaik augšupielādē pielikumus Apropria Cloud</string>
     <string name="operation_unsupported">Darbība netiek atbalstīta</string>
     <string name="import_operation_unsupported">Jūsu ierīce neatbalsta šo importēšanas darbību.</string>
     <string name="export_operation_unsupported">Jūsu ierīce neatbalsta šo eksportēšanas darbību.</string>

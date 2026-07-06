@@ -25,6 +25,8 @@ class RecentProjectListModel : public QAbstractListModel
 {
     Q_OBJECT
 
+    Q_PROPERTY( bool showCloudProjects READ showCloudProjects WRITE setShowCloudProjects NOTIFY showCloudProjectsChanged )
+
   public:
     enum ProjectType
     {
@@ -76,15 +78,20 @@ class RecentProjectListModel : public QAbstractListModel
 
     Q_INVOKABLE static void removeRecentProject( const QString &path );
 
+    bool showCloudProjects() const;
+    void setShowCloudProjects( bool showCloudProjects );
+
     static QList<RecentProject> recentProjects( bool skipNonAvailable = false );
 
     static void saveRecentProjects( const QList<RecentProject> &projects );
 
   signals:
     void projectChanged();
+    void showCloudProjectsChanged();
 
   private:
     QList<RecentProject> mRecentProjects;
+    bool mShowCloudProjects = true;
 };
 
 #endif // RECENTPROJECTLISTMODEL_H

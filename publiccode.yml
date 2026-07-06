@@ -4,9 +4,9 @@
 # More info at https://github.com/italia/publiccode.yml
 
 publiccodeYmlVersion: '0'
-name: QField
-url: 'https://github.com/opengisch/QField'
-logo: https://raw.githubusercontent.com/opengisch/QField/master/images/icons/qfield_logo.svg
+name: Apropria
+url: 'https://github.com/opengisch/Apropria'
+logo: https://raw.githubusercontent.com/opengisch/Apropria/master/images/icons/qfield_logo.svg
 softwareVersion: v2.0.0
 releaseDate: '2021-06-09'
 
@@ -27,7 +27,7 @@ description:
       - Cartography
 
     longDescription: |
-      QField is the leading GIS data collection app.
+      Apropria is the leading GIS data collection app.
       It integrates perfectly with QGIS.
 
       ## Features
@@ -84,10 +84,10 @@ description:
 
       ### 4. Collaborative work
 
-      - Collaboratively work on datasets through [QFieldCloud](https://qfield.cloud)
+      - Collaboratively work on datasets through [Apropria Cloud](https://qfield.cloud)
 
     shortDescription: |-
-      QField is the leading full-featured, user-friendly, free-and-open-source mobile data collection app that integrates perfectly with QGIS.
+      Apropria is the leading full-featured, user-friendly, free-and-open-source mobile data collection app that integrates perfectly with QGIS.
 intendedAudience:
   scope:
     - agriculture
@@ -156,7 +156,7 @@ localisation:
 maintenance:
   contacts:
     - email: users@lists.qfield.org
-      name: QField user list
+      name: Apropria user list
   type: community
 
 platforms:

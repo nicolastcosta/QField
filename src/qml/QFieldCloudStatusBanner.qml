@@ -6,7 +6,7 @@ import Theme
 /**
  * \ingroup qml
  *
- * A reusable banner that displays the current QFieldCloud service status.
+ * A reusable banner that displays the current Apropria Cloud service status.
  */
 QfCollapsibleMessage {
   id: statusBanner

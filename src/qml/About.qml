@@ -85,10 +85,10 @@ Item {
               }
 
               let title = appName;
-              if (appName === "QField") {
+              if (appName === "Apropria") {
                 title += "<br>" + appVersionStr + " (" + links + ")";
               } else {
-                title += "<br>" + qsTr("Powered by QField") + " (" + links + ")";
+                title += "<br>" + qsTr("Powered by Apropria") + " (" + links + ")";
               }
 
               // the `qgisVersion` has the format `<int>.<int>.<int>-<any text>`, so we get everything before the first `-`
@@ -171,16 +171,16 @@ Item {
       id: sponsorshipButton
       Layout.fillWidth: true
       icon.source: Theme.getThemeVectorIcon('ic_sponsor_white_24dp')
-      enabled: appName === "QField"
+      enabled: appName === "Apropria"
       visible: enabled
 
-      text: qsTr('Support QField')
+      text: qsTr('Support Apropria')
       onClicked: Qt.openUrlExternally("https://github.com/sponsors/opengisch")
     }
 
     QfButton {
       id: linksButton
-      dropdown: appName === "QField"
+      dropdown: appName === "Apropria"
       Layout.fillWidth: true
       icon.source: Theme.getThemeVectorIcon('ic_book_white_24dp')
 

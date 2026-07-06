@@ -197,7 +197,7 @@ class QFieldCloudProjectsModel : public QAbstractListModel
 
     /**
      * Transform a locally-stored project into a cloud project by uploading its content to the
-     * QFieldCloud server.
+     * Apropria Cloud server.
      *
      * The converted project will then be removed from the local storage in favor of a newly packaged
      * cloud project downloaded from the server.

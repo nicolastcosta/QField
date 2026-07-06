@@ -124,7 +124,7 @@ RelationEditorBase {
         delete relationEditor.pendingDownloads[fileName];
         if (errorString !== "") {
           relationEditor.failedDownloads[fileName] = true;
-          displayToast(qsTr("QFieldCloud on-demand attachment error: ") + errorString, 'error');
+          displayToast(qsTr("Apropria Cloud on-demand attachment error: ") + errorString, 'error');
         }
         if (Object.keys(relationEditor.pendingDownloads).length === 0) {
           cloudProjectConnection.target = dummyTarget;

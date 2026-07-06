@@ -133,8 +133,8 @@ public class QFieldPositioningService extends QtService {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             notificationChannel = new NotificationChannel(
-                CHANNEL_ID, "QField", NotificationManager.IMPORTANCE_DEFAULT);
-            notificationChannel.setDescription("QField Positioning");
+                CHANNEL_ID, "Apropria", NotificationManager.IMPORTANCE_DEFAULT);
+            notificationChannel.setDescription("Apropria Positioning");
             notificationChannel.setImportance(
                 NotificationManager.IMPORTANCE_LOW);
             notificationChannel.enableLights(false);
@@ -174,7 +174,7 @@ public class QFieldPositioningService extends QtService {
 
     public void showNotification(String contentText,
                                  boolean addCopyToClipboard) {
-        // Return to QField activity when clicking on the notification
+        // Return to Apropria activity when clicking on the notification
         PendingIntent contentIntent = PendingIntent.getActivity(
             this, 0, new Intent(this, QFieldActivity.class),
             PendingIntent.FLAG_MUTABLE);

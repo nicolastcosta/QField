@@ -335,7 +335,7 @@ public class QFieldActivity extends QtActivity {
                                 } catch (Exception e) {
                                     e.printStackTrace();
                                 }
-                                Log.v("QField",
+                                Log.v("Apropria",
                                       "Opening decompressed project: " +
                                           projectPath + projectName);
                                 dismissBlockingProgressDialog();
@@ -348,7 +348,7 @@ public class QFieldActivity extends QtActivity {
                                                ? new File(filePath).canWrite()
                                                : false;
                         if (!canWrite) {
-                            Log.v("QField",
+                            Log.v("Apropria",
                                   "Content intent detected: " + action + " : " +
                                       projectIntent.getDataString() + " : " +
                                       type + " : " + fileName);
@@ -361,7 +361,7 @@ public class QFieldActivity extends QtActivity {
                                                  fileExtension;
                                 i++;
                             }
-                            Log.v("QField",
+                            Log.v("Apropria",
                                   "Importing document to file path: " +
                                       importFilePath);
                             try {
@@ -379,7 +379,7 @@ public class QFieldActivity extends QtActivity {
                     }
                 }
 
-                Log.v("QField", "Opening document file path: " + filePath);
+                Log.v("Apropria", "Opening document file path: " + filePath);
                 dismissBlockingProgressDialog();
                 openProject(filePath);
             }
@@ -455,7 +455,7 @@ public class QFieldActivity extends QtActivity {
 
     private void prepareQtActivity() {
         sharedPreferences =
-            getSharedPreferences("QField", Context.MODE_PRIVATE);
+            getSharedPreferences("Apropria", Context.MODE_PRIVATE);
         sharedPreferenceEditor = sharedPreferences.edit();
 
         checkAllFileAccess(); // Storage access permission handling for Android
@@ -658,7 +658,7 @@ public class QFieldActivity extends QtActivity {
             displayAlertDialog(
                 getString(R.string.operation_unsupported),
                 getString(R.string.import_operation_unsupported));
-            Log.w("QField", "No activity found for ACTION_OPEN_DOCUMENT.");
+            Log.w("Apropria", "No activity found for ACTION_OPEN_DOCUMENT.");
         }
         return;
     }
@@ -675,7 +675,8 @@ public class QFieldActivity extends QtActivity {
             displayAlertDialog(
                 getString(R.string.operation_unsupported),
                 getString(R.string.import_operation_unsupported));
-            Log.w("QField", "No activity found for ACTION_OPEN_DOCUMENT_TREE.");
+            Log.w("Apropria",
+                  "No activity found for ACTION_OPEN_DOCUMENT_TREE.");
         }
         return;
     }
@@ -693,7 +694,7 @@ public class QFieldActivity extends QtActivity {
             displayAlertDialog(
                 getString(R.string.operation_unsupported),
                 getString(R.string.import_operation_unsupported));
-            Log.w("QField", "No activity found for ACTION_OPEN_DOCUMENT.");
+            Log.w("Apropria", "No activity found for ACTION_OPEN_DOCUMENT.");
         }
         return;
     }
@@ -712,7 +713,7 @@ public class QFieldActivity extends QtActivity {
             displayAlertDialog(
                 getString(R.string.operation_unsupported),
                 getString(R.string.import_operation_unsupported));
-            Log.w("QField", "No activity found for ACTION_OPEN_DOCUMENT.");
+            Log.w("Apropria", "No activity found for ACTION_OPEN_DOCUMENT.");
         }
         return;
     }
@@ -778,7 +779,8 @@ public class QFieldActivity extends QtActivity {
             displayAlertDialog(
                 getString(R.string.operation_unsupported),
                 getString(R.string.export_operation_unsupported));
-            Log.w("QField", "No activity found for ACTION_OPEN_DOCUMENT_TREE.");
+            Log.w("Apropria",
+                  "No activity found for ACTION_OPEN_DOCUMENT_TREE.");
         }
         return;
     }
@@ -880,7 +882,7 @@ public class QFieldActivity extends QtActivity {
         Intent intent = isVideo ? new Intent(MediaStore.ACTION_VIDEO_CAPTURE)
                                 : new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
         if (intent.resolveActivity(getPackageManager()) != null) {
-            Log.d("QField", "Camera intent resolved");
+            Log.d("Apropria", "Camera intent resolved");
             File storageDir =
                 getExternalFilesDir(Environment.DIRECTORY_PICTURES);
             try {
@@ -888,10 +890,10 @@ public class QFieldActivity extends QtActivity {
                                                     suffix, storageDir);
 
                 if (tempFile != null) {
-                    Log.d("QField", "Temporary camera file created");
+                    Log.d("Apropria", "Temporary camera file created");
                     if (tempFile.exists()) {
                         Log.d(
-                            "QField",
+                            "Apropria",
                             "Temporary camera file exists already, it will be overwritten");
                     }
 
@@ -900,18 +902,18 @@ public class QFieldActivity extends QtActivity {
                     Uri fileURI = FileProvider.getUriForFile(
                         this, "ch.opengis.qfield.fileprovider", tempFile);
 
-                    Log.d("QField",
+                    Log.d("Apropria",
                           "Camera temporary file uri: " + fileURI.toString());
                     intent.putExtra(MediaStore.EXTRA_OUTPUT, fileURI);
-                    Log.d("QField", "Camera intent starting");
+                    Log.d("Apropria", "Camera intent starting");
                     startActivityForResult(intent, CAMERA_RESOURCE);
                 }
             } catch (IOException e) {
-                Log.d("QField", e.getMessage());
+                Log.d("Apropria", e.getMessage());
                 resourceCanceled("");
             }
         } else {
-            Log.d("QField", "Could not resolve camera intent");
+            Log.d("Apropria", "Could not resolve camera intent");
             resourceCanceled("");
         }
         return;
@@ -933,7 +935,7 @@ public class QFieldActivity extends QtActivity {
             intent.addCategory(Intent.CATEGORY_OPENABLE);
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         }
-        Log.d("QField", "Gallery intent starting");
+        Log.d("Apropria", "Gallery intent starting");
         startActivityForResult(intent, GALLERY_RESOURCE);
         return;
     }
@@ -950,7 +952,7 @@ public class QFieldActivity extends QtActivity {
         intent.addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
         intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, false);
         intent.setType(mimeType);
-        Log.d("QField", "File picker intent starting");
+        Log.d("Apropria", "File picker intent starting");
         startActivityForResult(intent, FILE_PICKER_RESOURCE);
         return;
     }
@@ -987,13 +989,13 @@ public class QFieldActivity extends QtActivity {
                 intent.setDataAndType(contentUri, mimeType);
             }
             try {
-                Log.d("QField", "Open intent starting");
+                Log.d("Apropria", "Open intent starting");
                 startActivityForResult(intent, OPEN_RESOURCE);
             } catch (IllegalArgumentException e) {
-                Log.d("QField", e.getMessage());
+                Log.d("Apropria", e.getMessage());
                 resourceCanceled("");
             } catch (Exception e) {
-                Log.d("QField", e.getMessage());
+                Log.d("Apropria", e.getMessage());
                 resourceCanceled("");
             }
         } else {
@@ -1298,7 +1300,7 @@ public class QFieldActivity extends QtActivity {
                             startActivity(intent);
                         } catch (Exception e) {
                             Log.e(
-                                "QField",
+                                "Apropria",
                                 "Failed to initial activity to grant all files access",
                                 e);
                         }
@@ -1339,7 +1341,7 @@ public class QFieldActivity extends QtActivity {
                 String finalFilePath = QFieldUtils.replaceFilenameTags(
                     resourceFilePath, file.getName());
                 File result = new File(resourcePrefix + finalFilePath);
-                Log.d("QField",
+                Log.d("Apropria",
                       "Taken camera picture: " + file.getAbsolutePath());
                 try {
                     InputStream in = new FileInputStream(file);
@@ -1369,14 +1371,14 @@ public class QFieldActivity extends QtActivity {
                 String finalFilePath = QFieldUtils.replaceFilenameTags(
                     resourceFilePath, documentFile.getName());
                 File result = new File(resourcePrefix + finalFilePath);
-                Log.d("QField",
+                Log.d("Apropria",
                       "Selected gallery file: " + data.getData().toString());
                 try {
                     InputStream in = getContentResolver().openInputStream(uri);
                     QFieldUtils.inputStreamToFile(in, result.getPath(),
                                                   documentFile.length());
                 } catch (Exception e) {
-                    Log.d("QField", e.getMessage());
+                    Log.d("Apropria", e.getMessage());
                 }
 
                 // Let the android scan new media folders/files to make them
@@ -1398,14 +1400,14 @@ public class QFieldActivity extends QtActivity {
                 String finalFilePath = QFieldUtils.replaceFilenameTags(
                     resourceFilePath, documentFile.getName());
                 File result = new File(resourcePrefix + finalFilePath);
-                Log.d("QField", "Selected file picker file: " +
-                                    data.getData().toString());
+                Log.d("Apropria", "Selected file picker file: " +
+                                      data.getData().toString());
                 try {
                     InputStream in = getContentResolver().openInputStream(uri);
                     QFieldUtils.inputStreamToFile(in, result.getPath(),
                                                   documentFile.length());
                 } catch (Exception e) {
-                    Log.d("QField", e.getMessage());
+                    Log.d("Apropria", e.getMessage());
                 }
 
                 resourceReceived(finalFilePath);
@@ -1417,7 +1419,7 @@ public class QFieldActivity extends QtActivity {
                 try {
                     if (resourceIsEditing) {
                         Log.d(
-                            "QField",
+                            "Apropria",
                             "Copy file back from uri " + data.getDataString() +
                                 " to file: " + resourceFile.getAbsolutePath());
                         InputStream in = getContentResolver().openInputStream(
@@ -1442,7 +1444,7 @@ public class QFieldActivity extends QtActivity {
             }
         } else if (requestCode == IMPORT_DATASET &&
                    resultCode == Activity.RESULT_OK) {
-            Log.d("QField", "handling import dataset(s)");
+            Log.d("Apropria", "handling import dataset(s)");
             File externalFilesDir = getExternalFilesDir(null);
             if (externalFilesDir == null || data == null) {
                 return;
@@ -1507,7 +1509,7 @@ public class QFieldActivity extends QtActivity {
             }
         } else if (requestCode == IMPORT_PROJECT_FOLDER &&
                    resultCode == Activity.RESULT_OK) {
-            Log.d("QField", "handling import project folder");
+            Log.d("Apropria", "handling import project folder");
             File externalFilesDir = getExternalFilesDir(null);
             if (externalFilesDir == null || data == null) {
                 return;
@@ -1546,7 +1548,7 @@ public class QFieldActivity extends QtActivity {
             }
         } else if (requestCode == IMPORT_PROJECT_ARCHIVE &&
                    resultCode == Activity.RESULT_OK) {
-            Log.d("QField", "handling import project archive");
+            Log.d("Apropria", "handling import project archive");
             File externalFilesDir = getExternalFilesDir(null);
             if (externalFilesDir == null || data == null) {
                 return;
@@ -1594,7 +1596,7 @@ public class QFieldActivity extends QtActivity {
             }
         } else if (requestCode == UPDATE_PROJECT_FROM_ARCHIVE &&
                    resultCode == Activity.RESULT_OK) {
-            Log.d("QField", "handling updating project from archive");
+            Log.d("Apropria", "handling updating project from archive");
             File externalFilesDir = getExternalFilesDir(null);
             if (externalFilesDir == null || data == null) {
                 return;
@@ -1610,7 +1612,7 @@ public class QFieldActivity extends QtActivity {
             updateProjectFromArchive(uri);
         } else if (requestCode == EXPORT_TO_FOLDER &&
                    resultCode == Activity.RESULT_OK) {
-            Log.d("QField", "handling export to folder");
+            Log.d("Apropria", "handling export to folder");
 
             String[] paths = pathsToExport.split("--;--");
             Uri uri = data.getData();

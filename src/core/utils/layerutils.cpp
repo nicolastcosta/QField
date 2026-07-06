@@ -361,14 +361,14 @@ bool LayerUtils::deleteFeature( QgsProject *project, QgsVectorLayer *layer, cons
 
   if ( !layer )
   {
-    QgsMessageLog::logMessage( tr( "Cannot start editing, no layer" ), "QField", Qgis::Warning );
+    QgsMessageLog::logMessage( tr( "Cannot start editing, no layer" ), "Apropria", Qgis::Warning );
     return false;
   }
 
   const bool wasEditing = layer->editBuffer();
   if ( !wasEditing && !layer->startEditing() )
   {
-    QgsMessageLog::logMessage( tr( "Cannot start editing" ), "QField", Qgis::Warning );
+    QgsMessageLog::logMessage( tr( "Cannot start editing" ), "Apropria", Qgis::Warning );
     return false;
   }
   flushBuffer = flushBuffer || !wasEditing;
@@ -385,7 +385,7 @@ bool LayerUtils::deleteFeature( QgsProject *project, QgsVectorLayer *layer, cons
       if ( !layer->commitChanges( !wasEditing ) )
       {
         const QString msgs = layer->commitErrors().join( QStringLiteral( "\n" ) );
-        QgsMessageLog::logMessage( tr( "Cannot commit deletion of feature %2 in layer \"%1\". Reason:\n%3" ).arg( layer->name() ).arg( fid ).arg( msgs ), QStringLiteral( "QField" ), Qgis::Warning );
+        QgsMessageLog::logMessage( tr( "Cannot commit deletion of feature %2 in layer \"%1\". Reason:\n%3" ).arg( layer->name() ).arg( fid ).arg( msgs ), QStringLiteral( "Apropria" ), Qgis::Warning );
         isSuccess = false;
       }
     }
@@ -407,7 +407,7 @@ bool LayerUtils::deleteFeature( QgsProject *project, QgsVectorLayer *layer, cons
         if ( !vl->commitChanges() )
         {
           const QString msgs = vl->commitErrors().join( QStringLiteral( "\n" ) );
-          QgsMessageLog::logMessage( tr( "Cannot commit deletion in layer \"%1\". Reason:\n%3" ).arg( vl->name() ).arg( msgs ), QStringLiteral( "QField" ), Qgis::Warning );
+          QgsMessageLog::logMessage( tr( "Cannot commit deletion in layer \"%1\". Reason:\n%3" ).arg( vl->name() ).arg( msgs ), QStringLiteral( "Apropria" ), Qgis::Warning );
           isSuccess = false;
           break;
         }
@@ -416,7 +416,7 @@ bool LayerUtils::deleteFeature( QgsProject *project, QgsVectorLayer *layer, cons
   }
   else
   {
-    QgsMessageLog::logMessage( tr( "Cannot delete feature %1" ).arg( fid ), "QField", Qgis::Warning );
+    QgsMessageLog::logMessage( tr( "Cannot delete feature %1" ).arg( fid ), "Apropria", Qgis::Warning );
     isSuccess = false;
   }
 
@@ -428,13 +428,13 @@ bool LayerUtils::deleteFeature( QgsProject *project, QgsVectorLayer *layer, cons
       {
         if ( !vl->rollBack() )
         {
-          QgsMessageLog::logMessage( tr( "Cannot rollback layer changes in layer %1" ).arg( vl->name() ), "QField", Qgis::Critical );
+          QgsMessageLog::logMessage( tr( "Cannot rollback layer changes in layer %1" ).arg( vl->name() ), "Apropria", Qgis::Critical );
         }
       }
 
     if ( !layer->rollBack() )
     {
-      QgsMessageLog::logMessage( tr( "Cannot rollback layer changes in layer %1" ).arg( layer->name() ), "QField", Qgis::Critical );
+      QgsMessageLog::logMessage( tr( "Cannot rollback layer changes in layer %1" ).arg( layer->name() ), "Apropria", Qgis::Critical );
     }
   }
 
@@ -445,20 +445,20 @@ QgsFeature LayerUtils::duplicateFeature( QgsVectorLayer *layer, QgsFeature featu
 {
   if ( !layer )
   {
-    QgsMessageLog::logMessage( tr( "Cannot start editing, no layer" ), "QField", Qgis::Warning );
+    QgsMessageLog::logMessage( tr( "Cannot start editing, no layer" ), "Apropria", Qgis::Warning );
     return QgsFeature();
   }
 
   if ( !feature.isValid() )
   {
-    QgsMessageLog::logMessage( tr( "Cannot copy invalid feature" ), "QField", Qgis::Warning );
+    QgsMessageLog::logMessage( tr( "Cannot copy invalid feature" ), "Apropria", Qgis::Warning );
     return QgsFeature();
   }
 
   const bool wasEditing = layer->editBuffer();
   if ( !wasEditing && !layer->startEditing() )
   {
-    QgsMessageLog::logMessage( tr( "Cannot start editing" ), "QField", Qgis::Warning );
+    QgsMessageLog::logMessage( tr( "Cannot start editing" ), "Apropria", Qgis::Warning );
     return QgsFeature();
   }
 
@@ -487,7 +487,7 @@ QgsFeature LayerUtils::duplicateFeature( QgsVectorLayer *layer, QgsFeature featu
   if ( !layer->commitChanges( !wasEditing ) )
   {
     const QString msgs = layer->commitErrors().join( QStringLiteral( "\n" ) );
-    QgsMessageLog::logMessage( tr( "Cannot add new feature in layer \"%1\". Reason:\n%2" ).arg( layer->name(), msgs ), "QField", Qgis::Warning );
+    QgsMessageLog::logMessage( tr( "Cannot add new feature in layer \"%1\". Reason:\n%2" ).arg( layer->name(), msgs ), "Apropria", Qgis::Warning );
 
     for ( QgsVectorLayer *chl : duplicateFeatureContextLayers )
     {

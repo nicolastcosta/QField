@@ -39,7 +39,7 @@ Item {
       source: cloudConnection.url != cloudConnection.defaultUrl && cloudConnection.serverInformation.whitelabel.logoMain !== '' ? cloudConnection.serverInformation.whitelabel.logoMain : "qrc:/images/qfieldcloud_logo.svg"
 
       onStatusChanged: {
-        // In case the whitelabel logo fails to load, revert to the default QFieldCloud logo
+        // In case the whitelabel logo fails to load, revert to the default Apropria Cloud logo
         if (status == Image.Error) {
           source = "qrc:/images/qfieldcloud_logo.svg";
         }
@@ -286,7 +286,7 @@ Item {
     Text {
       id: cloudIntroLabel
       Layout.fillWidth: true
-      text: qsTr('The easiest way to transfer you project from QGIS to your devices!') + ' <a href="https://qfield.cloud/">' + qsTr('Learn more about QFieldCloud') + '</a>.'
+      text: qsTr('The easiest way to transfer you project from QGIS to your devices!') + ' <a href="https://qfield.cloud/">' + qsTr('Learn more about Apropria Cloud') + '</a>.'
       horizontalAlignment: Text.AlignHCenter
       font: Theme.defaultFont
       color: Theme.mainTextColor

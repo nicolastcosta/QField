@@ -3852,9 +3852,9 @@ ApplicationWindow {
       text: qsTr("About %1").arg(appName)
 
       font: Theme.defaultFont
-      icon.source: appName === "QField" ? Theme.getThemeVectorIcon("ic_qfield_black_24dp") : ""
+      icon.source: appName === "Apropria" ? Theme.getThemeVectorIcon("ic_qfield_black_24dp") : ""
       height: 48
-      leftPadding: appName === "QField" ? Theme.menuItemLeftPadding : Theme.menuItemIconlessLeftPadding
+      leftPadding: appName === "Apropria" ? Theme.menuItemLeftPadding : Theme.menuItemIconlessLeftPadding
 
       onTriggered: {
         dashBoard.close();
@@ -5140,6 +5140,12 @@ ApplicationWindow {
       qfieldCloudStatus.refresh();
       displayToast(reason);
     }
+
+    onIsReachableChanged: {
+      if (cloudConnection.isReachable && cloudConnection.status === QFieldCloudConnection.LoggedIn && (cloudConnection.hasToken || cloudConnection.hasProviderConfiguration)) {
+        cloudConnection.login();
+      }
+    }
   }
 
   QFieldCloudProjectsModel {
@@ -5181,11 +5187,11 @@ ApplicationWindow {
     onPushFinished: (projectId, isDownloadingProject, hasError, errorString) => {
       if (hasError) {
         qfieldCloudStatus.refresh();
-        displayToast(qsTr("Changes failed to reach QFieldCloud: %1").arg(errorString), 'error');
+        displayToast(qsTr("Changes failed to reach Apropria Cloud: %1").arg(errorString), 'error');
         return;
       }
       if (!isDownloadingProject && (qfieldCloudScreen.visible || qfieldCloudPopup.visible || welcomeScreen.visible)) {
-        displayToast(qsTr("Changes successfully pushed to QFieldCloud"));
+        displayToast(qsTr("Changes successfully pushed to Apropria Cloud"));
       }
       if (QFieldCloudUtils.hasPendingAttachments(cloudConnection.username)) {
         // Go ahead and upload pending attachments in the background
@@ -5222,6 +5228,7 @@ ApplicationWindow {
 
     model: RecentProjectListModel {
       id: recentProjectListModel
+      showCloudProjects: false
     }
 
     anchors.fill: parent
@@ -5238,6 +5245,7 @@ ApplicationWindow {
 
     onShowQFieldCloudScreen: {
       qfieldCloudStatus.refresh();
+      qfieldCloudScreen.connectionOnly = true;
       qfieldCloudScreen.visible = true;
     }
 
@@ -5358,7 +5366,7 @@ ApplicationWindow {
     parent: Overlay.overlay
 
     Component.onCompleted: {
-      if (appName === "QField") {
+      if (appName === "Apropria") {
         const changelogVersion = settings.value("/QField/ChangelogVersion", "");
         if (changelogVersion === "") {
           settings.setValue("/QField/ChangelogVersion", appVersion);
@@ -5700,14 +5708,14 @@ ApplicationWindow {
       },
       {
         "type": "information",
-        "title": qsTr("QFieldCloud"),
-        "description": qsTr("Push changes, synchronize or revert changes to and from QFieldCloud when a cloud project is opened."),
+        "title": qsTr("Apropria Cloud"),
+        "description": qsTr("Push changes, synchronize or revert changes to and from Apropria Cloud when a cloud project is opened."),
         "target": () => [iface.findItemByObjectName('CloudButton')]
       },
       {
         "type": "information",
         "title": qsTr("Project folder"),
-        "description": qsTr("Open the project folder to access project files, data sources, and related documents. Useful for managing project resources, manually uploading data to QFieldCloud, and sharing datasets, attachments, and layouts."),
+        "description": qsTr("Open the project folder to access project files, data sources, and related documents. Useful for managing project resources, manually uploading data to Apropria Cloud, and sharing datasets, attachments, and layouts."),
         "target": () => [iface.findItemByObjectName('ProjectFolderButton')]
       }
     ]

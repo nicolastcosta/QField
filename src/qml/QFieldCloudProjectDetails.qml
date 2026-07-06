@@ -332,7 +332,7 @@ ColumnLayout {
     text: {
       if (showProgress) {
         if (cloudProject.packagingStatus === QFieldCloudProject.PackagingBusyStatus) {
-          return qsTr("QFieldCloud is packaging project, hold tight");
+          return qsTr("Apropria Cloud is packaging project, hold tight");
         } else {
           if (cloudProject.downloadProgress > 0) {
             return qsTr("Downloading project") + " (%1%)".arg(Math.round(cloudProject.downloadProgress * 100));

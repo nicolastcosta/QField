@@ -5,15 +5,35 @@ $ndkRoot = if ($env:ANDROID_NDK_HOME) { $env:ANDROID_NDK_HOME } else { Join-Path
 $buildDir = if ($env:QFIELD_BUILD_DIR) { $env:QFIELD_BUILD_DIR } else { "C:\qfb\x64" }
 $adb = Join-Path $androidSdk "platform-tools\adb.exe"
 $server = Join-Path $ndkRoot "toolchains\llvm\prebuilt\windows-x86_64\lib\clang\21\lib\linux\x86_64\lldb-server"
-$package = "ch.opengis.qfield_debug"
+$package = "ch.opengis.apropria"
+$activity = "$package/.QFieldActivity"
 $qfieldModule = (Join-Path $buildDir "android-build\lib\libqfield_x86_64.so").Replace("\", "/")
 $runtimeCommands = Join-Path $buildDir "qfield-lldb-runtime.txt"
 
 & $adb wait-for-device
 
+$installedPackage = (& $adb shell pm path $package | Out-String).Trim()
+if (-not $installedPackage) {
+    throw "QField nao esta instalado. Use Build + Install + Launch antes do Attach Only."
+}
+
 $existingPid = (& $adb shell pidof $package | Out-String).Trim()
 if (-not $existingPid) {
-    throw "QField nao esta rodando. Abra o aplicativo antes de usar Attach Only."
+    Write-Host "QField nao esta rodando; iniciando $activity..."
+    & $adb shell am start -n $activity
+    if ($LASTEXITCODE -ne 0) {
+        throw "Falha ao iniciar $activity."
+    }
+
+    $deadline = (Get-Date).AddSeconds(20)
+    do {
+        Start-Sleep -Milliseconds 500
+        $existingPid = (& $adb shell pidof $package | Out-String).Trim()
+    } while (-not $existingPid -and (Get-Date) -lt $deadline)
+
+    if (-not $existingPid) {
+        throw "QField foi iniciado, mas o processo nao apareceu em ate 20 segundos."
+    }
 }
 
 & $adb shell run-as $package pkill -9 -f qfield-lldb-server 2>$null
@@ -75,3 +95,4 @@ $loadBase = "0x" + (($moduleMap.ToString() -split "-")[0].Trim())
 
 Write-Host "LLDB server anexado ao PID $pidText pela porta 5039 (tracer PID $tracerPid)."
 Write-Host "Simbolos QField preparados no endereco $loadBase."
+

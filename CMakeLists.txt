@@ -7,7 +7,7 @@ set(VCPKG_TAG 57987637aac17d62bac535bc839baca3754490e6)
 set(QML_IMPORT_PATH ${CMAKE_SOURCE_DIR}/src/qml/imports CACHE PATH "QML import path for Qt Creator to detect custom modules properly")
 
 set(CMAKE_COLOR_MAKEFILE ON)
-set(APP_NAME "QField" CACHE STRING "Application Name")
+set(APP_NAME "Apropria" CACHE STRING "Application Name")
 set(APP_ICON "qfield_logo" CACHE STRING "Application Icon (must exist as images/icons/{APP_ICON}.svg and platform/android/res/drawable/{APP_ICON}_vector.xml)")
 set(APP_ICON_PATH "" CACHE PATH "Path to custom icon assets. Structure: {APP_ICON}.svg at root, android/drawable-*/{APP_ICON}.png, android/drawable/{APP_ICON}_vector.xml")
 set(APP_THEME_PATH "" CACHE PATH "Path to a custom theme.json file. When set, the Theme engine will load colours from this file instead of the built-in default. Structure must match src/core/theme/theme.json.")
@@ -59,7 +59,7 @@ set(QFIELD_INCLUDE_DIR ${QFIELD_INCLUDE_SUBDIR})
 set(QT_ANDROID_APPLICATION_BINARY "qfield")
 
 # set the default locations where the targets (executables, libraries) will land when compiled
-# this is to allow running QField directly from the build directory.
+# this is to allow running Apropria directly from the build directory.
 if (ANDROID)
   set(QFIELD_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/android-build)
 else()
@@ -94,7 +94,7 @@ else()
 endif()
 
 set(WITH_SAMPLE_PROJECTS
-    ON
+    OFF
     CACHE BOOL "Enable sample projects")
 
 if (WITH_SAMPLE_PROJECTS)
@@ -107,7 +107,7 @@ if (APP_BUNDLED_PLUGINS)
 endif()
 
 if (CMAKE_BUILD_TYPE MATCHES Debug OR CMAKE_BUILD_TYPE MATCHES RelWithDebInfo)
-  message (STATUS "QField debug output enabled")
+  message (STATUS "Apropria debug output enabled")
   set(QFIELDDEBUG TRUE)
 else()
   set(QFIELDDEBUG FALSE)

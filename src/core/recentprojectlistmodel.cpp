@@ -14,13 +14,11 @@
  *                                                                         *
  ***************************************************************************/
 
-#include "platformutilities.h"
 #include "qfield.h"
 #include "qfieldcloudutils.h"
 #include "recentprojectlistmodel.h"
 
 #include <QDir>
-#include <QFile>
 #include <QSettings>
 
 RecentProjectListModel::RecentProjectListModel( QObject *parent )
@@ -45,59 +43,29 @@ void RecentProjectListModel::reloadModel()
   beginResetModel();
   mRecentProjects.clear();
 
-  QSettings settings;
-
-  mRecentProjects = recentProjects( true );
-
-  const bool sampleProjectsAdded = settings.value( QStringLiteral( "QField/recentProjectsAdded" ), false ).toBool();
-  if ( !sampleProjectsAdded )
+  QList<RecentProject> projects = recentProjects();
+  bool sampleProjectsRemoved = false;
+  for ( int i = projects.count() - 1; i >= 0; --i )
   {
-    const QString sampleProjectsDirectory = PlatformUtilities::instance()->systemLocalDataLocation( QLatin1String( "sample_projects" ) );
-    const QString sampleProjectsJson = QStringLiteral( "%1/sample_projects.json" ).arg( sampleProjectsDirectory );
-    if ( QFileInfo::exists( sampleProjectsJson ) )
+    const QString path = projects.at( i ).path;
+    if ( path.startsWith( QLatin1String( "http://qfield.org/sample-projects/" ), Qt::CaseInsensitive )
+         || path.startsWith( QLatin1String( "https://qfield.org/sample-projects/" ), Qt::CaseInsensitive ) )
     {
-      bool sampleProjectsJsonIsValid = true;
-      QFile sampleProjectsFile( sampleProjectsJson );
-      QJsonDocument doc;
-      if ( sampleProjectsFile.open( QIODevice::ReadOnly ) )
-      {
-        QJsonParseError error;
-        doc = QJsonDocument::fromJson( sampleProjectsFile.readAll(), &error );
-        if ( doc.isNull() || !doc.isArray() )
-        {
-          sampleProjectsJsonIsValid = false;
-        }
-      }
-      else
-      {
-        sampleProjectsJsonIsValid = false;
-      }
-
-      if ( sampleProjectsJsonIsValid )
-      {
-        const QJsonArray values = doc.array();
-        for ( const QJsonValueConstRef &value : values )
-        {
-          if ( !value.isObject() )
-          {
-            continue;
-          }
-
-          const QJsonObject valueObject = value.toObject();
-          mRecentProjects.append( RecentProject( LinkProject,
-                                                 valueObject.value( QStringLiteral( "title" ) ).toString(),
-                                                 valueObject.value( QStringLiteral( "link" ) ).toString(),
-                                                 QStringLiteral( "%1/%2" ).arg( sampleProjectsDirectory, valueObject.value( QStringLiteral( "thumbnail" ) ).toString() ) ) );
-
-          settings.beginGroup( QStringLiteral( "/qgis/recentProjects/%1" ).arg( mRecentProjects.count() ) );
-          settings.setValue( QStringLiteral( "title" ), mRecentProjects.last().title );
-          settings.setValue( QStringLiteral( "path" ), mRecentProjects.last().path );
-          settings.setValue( QStringLiteral( "thumbnail" ), mRecentProjects.last().thumbnail );
-          settings.endGroup();
-        }
-      }
+      projects.removeAt( i );
+      sampleProjectsRemoved = true;
     }
-    settings.setValue( QStringLiteral( "QField/recentProjectsAdded" ), true );
+  }
+
+  if ( sampleProjectsRemoved )
+    saveRecentProjects( projects );
+
+  const QList<RecentProject> availableProjects = recentProjects( true );
+  for ( const RecentProject &project : availableProjects )
+  {
+    if ( mShowCloudProjects || project.type != CloudProject )
+    {
+      mRecentProjects.append( project );
+    }
   }
 
   endResetModel();
@@ -145,6 +113,21 @@ void RecentProjectListModel::removeRecentProject( const QString &path )
   {
     saveRecentProjects( projects );
   }
+}
+
+bool RecentProjectListModel::showCloudProjects() const
+{
+  return mShowCloudProjects;
+}
+
+void RecentProjectListModel::setShowCloudProjects( bool showCloudProjects )
+{
+  if ( mShowCloudProjects == showCloudProjects )
+    return;
+
+  mShowCloudProjects = showCloudProjects;
+  emit showCloudProjectsChanged();
+  reloadModel();
 }
 
 QList<RecentProjectListModel::RecentProject> RecentProjectListModel::recentProjects( bool skipNonAvailable )

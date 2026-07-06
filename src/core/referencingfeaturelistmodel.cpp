@@ -271,13 +271,13 @@ bool ReferencingFeatureListModelBase::deleteFeature( QgsFeatureId referencingFea
 
   if ( !referencingLayer || !referencingLayer->isValid() )
   {
-    QgsMessageLog::logMessage( tr( "Invalid referencing layer" ), "QField", Qgis::Critical );
+    QgsMessageLog::logMessage( tr( "Invalid referencing layer" ), "Apropria", Qgis::Critical );
     return false;
   }
 
   if ( !referencingLayer->startEditing() )
   {
-    QgsMessageLog::logMessage( tr( "Cannot start editing" ), "QField", Qgis::Critical );
+    QgsMessageLog::logMessage( tr( "Cannot start editing" ), "Apropria", Qgis::Critical );
     return false;
   }
 
@@ -288,11 +288,11 @@ bool ReferencingFeatureListModelBase::deleteFeature( QgsFeatureId referencingFea
 
   if ( !referencingLayer->deleteFeature( referencingFeatureId ) )
   {
-    QgsMessageLog::logMessage( tr( "Cannot delete feature" ), "QField", Qgis::Critical );
+    QgsMessageLog::logMessage( tr( "Cannot delete feature" ), "Apropria", Qgis::Critical );
 
     if ( !referencingLayer->rollBack() )
     {
-      QgsMessageLog::logMessage( tr( "Cannot rollback layer changes in layer %1" ).arg( referencingLayer->name() ), "QField", Qgis::Critical );
+      QgsMessageLog::logMessage( tr( "Cannot rollback layer changes in layer %1" ).arg( referencingLayer->name() ), "Apropria", Qgis::Critical );
     }
 
     return false;
@@ -300,11 +300,11 @@ bool ReferencingFeatureListModelBase::deleteFeature( QgsFeatureId referencingFea
 
   if ( !referencingLayer->commitChanges() )
   {
-    QgsMessageLog::logMessage( tr( "Cannot commit layer changes in layer %1." ).arg( referencingLayer->name() ), "QField", Qgis::Critical );
+    QgsMessageLog::logMessage( tr( "Cannot commit layer changes in layer %1." ).arg( referencingLayer->name() ), "Apropria", Qgis::Critical );
 
     if ( !referencingLayer->rollBack() )
     {
-      QgsMessageLog::logMessage( tr( "Cannot rollback layer changes in layer %1" ).arg( referencingLayer->name() ), "QField", Qgis::Critical );
+      QgsMessageLog::logMessage( tr( "Cannot rollback layer changes in layer %1" ).arg( referencingLayer->name() ), "Apropria", Qgis::Critical );
     }
 
     return false;

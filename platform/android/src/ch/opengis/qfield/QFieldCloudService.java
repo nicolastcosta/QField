@@ -118,9 +118,9 @@ public class QFieldCloudService extends QtService {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             notificationChannel =
-                new NotificationChannel(CHANNEL_ID, "QFieldCloud",
+                new NotificationChannel(CHANNEL_ID, "Apropria Cloud",
                                         NotificationManager.IMPORTANCE_DEFAULT);
-            notificationChannel.setDescription("QFieldCloud service");
+            notificationChannel.setDescription("Apropria Cloud service");
             notificationChannel.setImportance(
                 NotificationManager.IMPORTANCE_LOW);
             notificationChannel.enableLights(false);
@@ -133,7 +133,7 @@ public class QFieldCloudService extends QtService {
                 .setSmallIcon(R.drawable.qfield_logo)
                 .setWhen(System.currentTimeMillis())
                 .setOngoing(true)
-                .setContentTitle("QFieldCloud")
+                .setContentTitle("Apropria Cloud")
                 .setContentText(getString(R.string.upload_pending_attachments));
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
@@ -151,7 +151,7 @@ public class QFieldCloudService extends QtService {
             }
         } catch (SecurityException e) {
             Log.v("QFieldCloudService",
-                  "Missing permission to launch the QFieldCloud service");
+                  "Missing permission to launch the Apropria Cloud service");
             return START_NOT_STICKY;
         }
 
@@ -159,7 +159,7 @@ public class QFieldCloudService extends QtService {
     }
 
     public void showNotification(String contentText, int progress) {
-        // Return to QField activity when clicking on the notification
+        // Return to Apropria activity when clicking on the notification
         Log.v("QFieldCloudService", "Showing notification message");
         PendingIntent contentIntent = PendingIntent.getActivity(
             this, 0, new Intent(this, QFieldActivity.class),
@@ -169,7 +169,7 @@ public class QFieldCloudService extends QtService {
                                            .setSmallIcon(R.drawable.qfield_logo)
                                            .setWhen(System.currentTimeMillis())
                                            .setOngoing(true)
-                                           .setContentTitle("QFieldCloud")
+                                           .setContentTitle("Apropria Cloud")
                                            .setContentText(contentText)
                                            .setProgress(100, progress, false)
                                            .setContentIntent(contentIntent);

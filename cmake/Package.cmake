@@ -6,7 +6,7 @@ find_program(MACDEPLOYQT_EXECUTABLE macdeployqt HINTS "${VCPKG_INSTALLED_DIR}/ar
 find_program(ANDROIDDEPLOYQT_EXECUTABLE androiddeployqt HINTS "${QT_HOST_PATH}/tools/Qt6/bin")
 
 set(CPACK_GENERATOR)
-set(CPACK_PACKAGE_EXECUTABLES qfield;QField)
+set(CPACK_PACKAGE_EXECUTABLES qfield;Apropria)
 set(CPACK_PACKAGE_HOMEPAGE_URL "https://qfield.org")
 # set(CPACK_PACKAGE_ICON "${CMAKE_SOURCE_DIR}/images/icons/qfield_logo.png")
 set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_SOURCE_DIR}/LICENSE")
@@ -36,7 +36,7 @@ if(WIN32)
 
     message(STATUS "   + NSIS                             YES ")
     set(CPACK_NSIS_EXECUTABLES_DIRECTORY "usr\\\\bin")
-    set(CPACK_NSIS_DISPLAY_NAME "QField")
+    set(CPACK_NSIS_DISPLAY_NAME "Apropria")
 
     list(APPEND CPACK_GENERATOR "NSIS")
 endif()
@@ -95,6 +95,7 @@ if(ANDROID AND ANDROIDDEPLOYQT_EXECUTABLE)
     configure_file(${CMAKE_SOURCE_DIR}/platform/android/CPackAndroidDeployQt.cmake.in "${CMAKE_BINARY_DIR}/CPackExternal.cmake" @ONLY)
 
     set(ANDROID_TEMPLATE_FOLDER "${CMAKE_BINARY_DIR}/android-template")
+    file(REMOVE_RECURSE "${ANDROID_TEMPLATE_FOLDER}/src/ch/opengis")
     file(COPY ${CMAKE_SOURCE_DIR}/platform/android/ DESTINATION ${ANDROID_TEMPLATE_FOLDER}/)
     file(REMOVE ${ANDROID_TEMPLATE_FOLDER}/res/drawable/splash.xml.in)
     configure_file(${CMAKE_SOURCE_DIR}/platform/android/res/drawable/splash.xml.in ${ANDROID_PACKAGE_SOURCE_DIR}/res/drawable/splash.xml @ONLY)

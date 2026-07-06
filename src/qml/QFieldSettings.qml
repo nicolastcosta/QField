@@ -1042,7 +1042,7 @@ Page {
               }
 
               Label {
-                text: qsTr("Configure a network proxy to route QField's traffic through a proxy server. Useful for corporate networks and VPNs.")
+                text: qsTr("Configure a network proxy to route Apropria's traffic through a proxy server. Useful for corporate networks and VPNs.")
                 font: Theme.tipFont
                 color: Theme.secondaryTextColor
                 wrapMode: Text.WordWrap

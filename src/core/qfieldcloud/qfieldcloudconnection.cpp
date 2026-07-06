@@ -44,6 +44,11 @@ QFieldCloudConnection::QFieldCloudConnection()
   , mProviderConfigId( QSettings().value( QStringLiteral( "/QFieldCloud/providerConfigId" ) ).toString() )
   , mServerInformation( QSettings().value( QStringLiteral( "/QFieldCloud/serverInformation" ) ).toMap() )
 {
+  QSettings settings;
+  mAvatarUrl = settings.value( QStringLiteral( "/QFieldCloud/avatarUrl" ) ).toString();
+  const QVariantMap userInformation = settings.value( QStringLiteral( "/QFieldCloud/userInformation" ) ).toMap();
+  mUserInformation = CloudUserInformation( userInformation.value( QStringLiteral( "username" ), mUsername ).toString(), userInformation.value( QStringLiteral( "email" ) ).toString() );
+
   if ( mUrl == defaultUrl() && mServerInformation.signupUrl.isEmpty() )
   {
     mServerInformation.signupUrl = QStringLiteral( "https://app.qfield.cloud/accounts/signup/" );
@@ -80,6 +85,23 @@ QFieldCloudConnection::QFieldCloudConnection()
   }
 
   restoreCookies();
+
+  if ( !mToken.isEmpty() || !mProviderConfigId.isEmpty() )
+  {
+    QTimer::singleShot( 0, this, [this] {
+      if ( mStatus == ConnectionStatus::Disconnected )
+      {
+        if ( isReachable() )
+        {
+          login();
+        }
+        else
+        {
+          setStatus( ConnectionStatus::LoggedIn );
+        }
+      }
+    } );
+  }
 }
 
 QFieldCloudConnection::~QFieldCloudConnection()
@@ -158,7 +180,7 @@ bool QFieldCloudConnection::isReachable() const
 
 QMap<QString, QString> QFieldCloudConnection::sErrors = QMap<QString, QString>(
   {
-    { "unknown_error", QObject::tr( "QFieldCloud Unknown Error" ) },
+    { "unknown_error", QObject::tr( "Apropria Cloud Unknown Error" ) },
     { "status_not_ok", QObject::tr( "Status not ok" ) },
     { "empty_content", QObject::tr( "Empty content" ) },
     { "object_not_found", QObject::tr( "Object not found" ) },
@@ -210,7 +232,7 @@ void QFieldCloudConnection::setUrl( const QString &url )
 
 QString QFieldCloudConnection::defaultUrl()
 {
-  return QStringLiteral( "https://app.qfield.cloud" );
+  return QStringLiteral( "https://cloud.appropria.com.br" );
 }
 
 QStringList QFieldCloudConnection::urls() const
@@ -465,6 +487,19 @@ void QFieldCloudConnection::login( const QString &password )
     if ( rawReply->error() != QNetworkReply::NoError )
     {
       const int httpCode = rawReply->attribute( QNetworkRequest::HttpStatusCodeAttribute ).toInt();
+      const bool canKeepSavedSession = loginUsingToken
+                                       && ( !mToken.isEmpty() || !mProviderConfigId.isEmpty() )
+                                       && ( rawReply->error() == QNetworkReply::HostNotFoundError
+                                            || rawReply->error() == QNetworkReply::TimeoutError
+                                            || rawReply->error() == QNetworkReply::TemporaryNetworkFailureError
+                                            || rawReply->error() == QNetworkReply::NetworkSessionFailedError );
+
+      if ( canKeepSavedSession )
+      {
+        setPassword( QString() );
+        setStatus( ConnectionStatus::LoggedIn );
+        return;
+      }
 
       if ( rawReply->error() == QNetworkReply::HostNotFoundError )
       {
@@ -524,8 +559,13 @@ void QFieldCloudConnection::login( const QString &password )
     emit usernameChanged();
 
     mAvatarUrl = resp.value( QStringLiteral( "avatar_url" ) ).toString();
+    settings.setValue( QStringLiteral( "/QFieldCloud/avatarUrl" ), mAvatarUrl );
     emit avatarUrlChanged();
     mUserInformation = CloudUserInformation( mUsername, resp.value( QStringLiteral( "email" ) ).toString() );
+    QVariantMap userInformation;
+    userInformation.insert( QStringLiteral( "username" ), mUserInformation.username );
+    userInformation.insert( QStringLiteral( "email" ), mUserInformation.email );
+    settings.setValue( QStringLiteral( "/QFieldCloud/userInformation" ), userInformation );
     emit userInformationChanged();
 
     QStringList savedUrls = settings.value( QStringLiteral( "/QFieldCloud/urls" ), QStringList() << defaultUrl() ).toStringList();
@@ -559,7 +599,11 @@ void QFieldCloudConnection::logout()
   invalidateToken();
 
   mAvatarUrl.clear();
+  mUserInformation = CloudUserInformation();
+  QSettings().remove( QStringLiteral( "/QFieldCloud/avatarUrl" ) );
+  QSettings().remove( QStringLiteral( "/QFieldCloud/userInformation" ) );
   emit avatarUrlChanged();
+  emit userInformationChanged();
 
   if ( !mProviderConfigId.isEmpty() )
   {
@@ -594,7 +638,7 @@ void QFieldCloudConnection::getUserOrganizations( const QString &user )
 
     if ( rawReply->error() != QNetworkReply::NoError )
     {
-      QgsMessageLog::logMessage( QStringLiteral( "Failed to fetch user organizations: %1" ).arg( rawReply->errorString() ), QStringLiteral( "QFieldCloud" ) );
+      QgsMessageLog::logMessage( QStringLiteral( "Failed to fetch user organizations: %1" ).arg( rawReply->errorString() ), QStringLiteral( "Apropria Cloud" ) );
       return;
     }
 
@@ -630,7 +674,7 @@ void QFieldCloudConnection::getSubscriptionInformation( const QString &user )
 
     if ( rawReply->error() != QNetworkReply::NoError )
     {
-      QgsMessageLog::logMessage( QStringLiteral( "Failed to fetch subscription information: %1" ).arg( rawReply->errorString() ), QStringLiteral( "QFieldCloud" ) );
+      QgsMessageLog::logMessage( QStringLiteral( "Failed to fetch subscription information: %1" ).arg( rawReply->errorString() ), QStringLiteral( "Apropria Cloud" ) );
       return;
     }
 
@@ -824,6 +868,7 @@ void QFieldCloudConnection::setToken( const QByteArray &token )
     }
     config.setConfig( "qfieldcloud-token", mToken );
     QgsApplication::authManager()->storeAuthenticationConfig( config, true );
+    mTokenConfigId = config.id();
     QSettings().setValue( "/QFieldCloud/tokenConfigId", config.id() );
   }
   else
@@ -1062,6 +1107,11 @@ qsizetype QFieldCloudConnection::uploadPendingAttachments()
   }
 
   QMultiMap<QString, QString> attachments = QFieldCloudUtils::getPendingAttachments( mUsername );
+  if ( !isReachable() )
+  {
+    return attachments.size();
+  }
+
   if ( attachments.isEmpty() )
   {
     emit pendingAttachmentsUploadFinished();

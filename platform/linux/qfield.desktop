@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=QField
-GenericName=QField
-Comment=QField
+Name=Apropria
+GenericName=Apropria
+Comment=Apropria
 Icon=qfield
 Terminal=false
 Exec=qfield %F

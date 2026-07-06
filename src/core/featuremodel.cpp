@@ -584,11 +584,11 @@ void FeatureModel::updateDefaultValues()
       QgsExpression exp( fields.at( i ).defaultValueDefinition().expression() );
       exp.prepare( &expressionContext );
       if ( exp.hasParserError() )
-        QgsMessageLog::logMessage( tr( "Default value expression for %1:%2 has parser error: %3" ).arg( mLayer->name(), fields.at( i ).name(), exp.parserErrorString() ), QStringLiteral( "QField" ) );
+        QgsMessageLog::logMessage( tr( "Default value expression for %1:%2 has parser error: %3" ).arg( mLayer->name(), fields.at( i ).name(), exp.parserErrorString() ), QStringLiteral( "Apropria" ) );
 
       QVariant value = exp.evaluate( &expressionContext );
       if ( exp.hasEvalError() )
-        QgsMessageLog::logMessage( tr( "Default value expression for %1:%2 has evaluation error: %3" ).arg( mLayer->name(), fields.at( i ).name(), exp.evalErrorString() ), QStringLiteral( "QField" ) );
+        QgsMessageLog::logMessage( tr( "Default value expression for %1:%2 has evaluation error: %3" ).arg( mLayer->name(), fields.at( i ).name(), exp.evalErrorString() ), QStringLiteral( "Apropria" ) );
 
       mFeature.setAttribute( i, value );
     }
@@ -708,7 +708,7 @@ bool FeatureModel::save( bool flushBuffer )
             }
             else
             {
-              QgsMessageLog::logMessage( tr( "Cannot update feature" ), QStringLiteral( "QField" ), Qgis::Warning );
+              QgsMessageLog::logMessage( tr( "Cannot update feature" ), QStringLiteral( "Apropria" ), Qgis::Warning );
             }
           }
         }
@@ -722,7 +722,7 @@ bool FeatureModel::save( bool flushBuffer )
 
           if ( !changed )
           {
-            QgsMessageLog::logMessage( tr( "Cannot update feature" ), QStringLiteral( "QField" ), Qgis::Warning );
+            QgsMessageLog::logMessage( tr( "Cannot update feature" ), QStringLiteral( "Apropria" ), Qgis::Warning );
           }
         }
 
@@ -746,7 +746,7 @@ bool FeatureModel::save( bool flushBuffer )
             }
             else
             {
-              QgsMessageLog::logMessage( tr( "Feature %1 could not be fetched after commit" ).arg( mFeature.id() ), QStringLiteral( "QField" ), Qgis::Warning );
+              QgsMessageLog::logMessage( tr( "Feature %1 could not be fetched after commit" ).arg( mFeature.id() ), QStringLiteral( "Apropria" ), Qgis::Warning );
             }
           }
         }
@@ -780,11 +780,11 @@ bool FeatureModel::save( bool flushBuffer )
               QgsExpression exp( fields.at( i ).defaultValueDefinition().expression() );
               exp.prepare( &expressionContext );
               if ( exp.hasParserError() )
-                QgsMessageLog::logMessage( tr( "Default value expression for %1:%2 has parser error: %3" ).arg( mLayer->name(), fields.at( i ).name(), exp.parserErrorString() ), QStringLiteral( "QField" ) );
+                QgsMessageLog::logMessage( tr( "Default value expression for %1:%2 has parser error: %3" ).arg( mLayer->name(), fields.at( i ).name(), exp.parserErrorString() ), QStringLiteral( "Apropria" ) );
 
               QVariant value = exp.evaluate( &expressionContext );
               if ( exp.hasEvalError() )
-                QgsMessageLog::logMessage( tr( "Default value expression for %1:%2 has evaluation error: %3" ).arg( mLayer->name(), fields.at( i ).name(), exp.evalErrorString() ), QStringLiteral( "QField" ) );
+                QgsMessageLog::logMessage( tr( "Default value expression for %1:%2 has evaluation error: %3" ).arg( mLayer->name(), fields.at( i ).name(), exp.evalErrorString() ), QStringLiteral( "Apropria" ) );
 
               feature.setAttribute( i, value );
             }
@@ -792,7 +792,7 @@ bool FeatureModel::save( bool flushBuffer )
 
           if ( !mLayer->updateFeature( feature, true ) )
           {
-            QgsMessageLog::logMessage( tr( "Cannot update feature" ), QStringLiteral( "QField" ), Qgis::Warning );
+            QgsMessageLog::logMessage( tr( "Cannot update feature" ), QStringLiteral( "Apropria" ), Qgis::Warning );
           }
         }
 
@@ -1205,7 +1205,7 @@ bool FeatureModel::create( bool flushBuffer )
 
     if ( !wasEditing && !startEditing() )
     {
-      QgsMessageLog::logMessage( tr( "Cannot start editing on layer \"%1\" to create feature %2" ).arg( mLayer->name() ).arg( mFeature.id() ), QStringLiteral( "QField" ), Qgis::Critical );
+      QgsMessageLog::logMessage( tr( "Cannot start editing on layer \"%1\" to create feature %2" ).arg( mLayer->name() ).arg( mFeature.id() ), QStringLiteral( "Apropria" ), Qgis::Critical );
       return false;
     }
 
@@ -1282,21 +1282,21 @@ bool FeatureModel::create( bool flushBuffer )
           }
           else
           {
-            QgsMessageLog::logMessage( tr( "Layer \"%1\" has been commited but the newly created feature %2 could not be fetched" ).arg( mLayer->name() ).arg( mFeature.id() ), QStringLiteral( "QField" ), Qgis::Critical );
+            QgsMessageLog::logMessage( tr( "Layer \"%1\" has been commited but the newly created feature %2 could not be fetched" ).arg( mLayer->name() ).arg( mFeature.id() ), QStringLiteral( "Apropria" ), Qgis::Critical );
             isSuccess = false;
           }
         }
         else
         {
           const QString msgs = mLayer->commitErrors().join( QStringLiteral( "\n" ) );
-          QgsMessageLog::logMessage( tr( "Layer \"%1\" cannot be commited with the newly created feature %2. Reason:\n%3" ).arg( mLayer->name() ).arg( mFeature.id() ).arg( msgs ), QStringLiteral( "QField" ), Qgis::Critical );
+          QgsMessageLog::logMessage( tr( "Layer \"%1\" cannot be commited with the newly created feature %2. Reason:\n%3" ).arg( mLayer->name() ).arg( mFeature.id() ).arg( msgs ), QStringLiteral( "Apropria" ), Qgis::Critical );
           isSuccess = false;
         }
       }
     }
     else
     {
-      QgsMessageLog::logMessage( tr( "Feature %2 could not be added in layer \"%1\"" ).arg( mLayer->name() ).arg( mFeature.id() ), QStringLiteral( "QField" ), Qgis::Critical );
+      QgsMessageLog::logMessage( tr( "Feature %2 could not be added in layer \"%1\"" ).arg( mLayer->name() ).arg( mFeature.id() ), QStringLiteral( "Apropria" ), Qgis::Critical );
       isSuccess = false;
     }
 
@@ -1322,7 +1322,7 @@ bool FeatureModel::commit( bool stopEditing )
 {
   if ( !mLayer->commitChanges( stopEditing ) )
   {
-    QgsMessageLog::logMessage( tr( "Could not save changes. Rolling back." ), QStringLiteral( "QField" ), Qgis::Critical );
+    QgsMessageLog::logMessage( tr( "Could not save changes. Rolling back." ), QStringLiteral( "Apropria" ), Qgis::Critical );
     mLayer->rollBack();
     return false;
   }
@@ -1347,7 +1347,7 @@ bool FeatureModel::startEditing()
 
   if ( !mLayer->startEditing() )
   {
-    QgsMessageLog::logMessage( tr( "Cannot start editing" ), QStringLiteral( "QField" ), Qgis::Warning );
+    QgsMessageLog::logMessage( tr( "Cannot start editing" ), QStringLiteral( "Apropria" ), Qgis::Warning );
     return false;
   }
 

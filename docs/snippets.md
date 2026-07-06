@@ -1,4 +1,4 @@
-# QField Plugin Code Snippets
+# Apropria Plugin Code Snippets
 
 Below are useful code snippets that will teach you ways to work within the plugin framework.
 
@@ -33,7 +33,7 @@ Item {
 
 ## Change the map canvas center or extent
 
-This code below will re-center the map canvas around a WGS84 point reprojected to match the current project CRS by using [`GeometryUtils`](QField/classGeometryUtils.md) functions.
+This code below will re-center the map canvas around a WGS84 point reprojected to match the current project CRS by using [`GeometryUtils`](Apropria/classGeometryUtils.md) functions.
 
 ```qml
 import QtQuick
@@ -113,7 +113,7 @@ Item {
 
 ## Integrate with the search bar
 
-The plugin framework empowers you to integrate custom searches into the QField search bar through the [`QFieldLocatorFilter`](QField/classQFieldLocatorFilter.md) item which can be added into a plugin's root item:
+The plugin framework empowers you to integrate custom searches into the Apropria search bar through the [`QFieldLocatorFilter`](Apropria/classQFieldLocatorFilter.md) item which can be added into a plugin's root item:
 
 ```qml
 QFieldLocatorFilter {
@@ -176,11 +176,11 @@ Item {
 }
 ```
 
-This [QField OpenStreetMap Nomination plugin](https://github.com/opengisch/qfield-nominatim-locator) is a good example to learn more about search bar integration.
+This [Apropria OpenStreetMap Nomination plugin](https://github.com/opengisch/qfield-nominatim-locator) is a good example to learn more about search bar integration.
 
 ## Add a plugin configuration button in the plugin manager
 
-For plugins requiring user configuration, QField allows for these to add a configuration button within its plugin manager.
+For plugins requiring user configuration, Apropria allows for these to add a configuration button within its plugin manager.
 
 To do so, you can simply add a `function configure()` invocable function attached to the plugin's root item:
 
@@ -210,7 +210,7 @@ Item {
 
 ## Flash geometries on top of the map canvas
 
-Plugins can make use of QField's [`GeometryHighlighter`](QField/classGeometryHighlighter.md) item to flash created or fetched geometries through the following code:
+Plugins can make use of Apropria's [`GeometryHighlighter`](Apropria/classGeometryHighlighter.md) item to flash created or fetched geometries through the following code:
 
 ```qml
 import QtQuick
@@ -234,7 +234,7 @@ Item {
 
 ## Add a project variable through dialog input
 
-This example demonstrates how to check for a given project variable on project load and asks the user for a value if not present or empty through [`ExpressionContextUtils`](QField/classExpressionContextUtils.md) functions. The plugin also uses the projectInfo object to save the variable across sessions.
+This example demonstrates how to check for a given project variable on project load and asks the user for a value if not present or empty through [`ExpressionContextUtils`](Apropria/classExpressionContextUtils.md) functions. The plugin also uses the projectInfo object to save the variable across sessions.
 
 ```qml
 import QtQuick
@@ -286,7 +286,7 @@ Item {
 
 ## Register a map canvas point handler to take over taps
 
-Plugins can take over map canvas taps behavior by registering an handler with the [`MapCanvasPointHandler`](QField/classMapCanvasPointHandler.md) object. The code snippet below will look for features within a given layer and return an attribute instead of showing the features list. Feature iteration is done using functions provided by the [`LayerUtils`](QField/classLayerUtils.md) class.
+Plugins can take over map canvas taps behavior by registering an handler with the [`MapCanvasPointHandler`](Apropria/classMapCanvasPointHandler.md) object. The code snippet below will look for features within a given layer and return an attribute instead of showing the features list. Feature iteration is done using functions provided by the [`LayerUtils`](Apropria/classLayerUtils.md) class.
 
 ```qml
 pointHandler.registerHandler("feature_iteration_example", (point, type, interactionType) => {
@@ -307,4 +307,4 @@ pointHandler.registerHandler("feature_iteration_example", (point, type, interact
 });
 ```
 
-By returning true, we are telling QField that we have taken over the handling and provided the desired action.
+By returning true, we are telling Apropria that we have taken over the handling and provided the desired action.

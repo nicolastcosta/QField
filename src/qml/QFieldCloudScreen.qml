@@ -16,17 +16,18 @@ Page {
 
   property string requestedProjectDetails: ""
   property QFieldCloudStatus cloudServiceStatus: null
+  property bool connectionOnly: false
 
   leftPadding: mainWindow.sceneLeftMargin
   rightPadding: mainWindow.sceneRightMargin
 
   header: QfPageHeader {
-    title: qsTr("QFieldCloud Projects")
+    title: connectionOnly ? qsTr("Apropria Cloud Connection") : qsTr("Apropria Cloud Projects")
 
     showBackButton: true
     showApplyButton: false
     showCancelButton: false
-    showMenuButton: true
+    showMenuButton: !connectionOnly
 
     busyIndicatorState: cloudConnection.status === QFieldCloudConnection.Connecting ? 'on' : 'off'
     busyIndicatorValue: busyIndicatorState === 'on' ? 0 : 1
@@ -34,6 +35,10 @@ Page {
     topMargin: mainWindow.sceneTopMargin
 
     onFinished: {
+      if (connectionOnly) {
+        parent.finished();
+        return;
+      }
       if (connectionSettings.visible) {
         if (cloudConnection.status === QFieldCloudConnection.LoggedIn || table.count > 0) {
           connectionSettings.visible = false;
@@ -61,7 +66,7 @@ Page {
       id: connectionInformation
       spacing: 2
       Layout.fillWidth: true
-      visible: (cloudConnection.status === QFieldCloudConnection.LoggedIn || table.count > 0) && projectsSwipeView.currentIndex !== 1
+      visible: !connectionOnly && (cloudConnection.status === QFieldCloudConnection.LoggedIn || table.count > 0) && projectsSwipeView.currentIndex !== 1
 
       Label {
         Layout.fillWidth: true
@@ -151,7 +156,7 @@ Page {
       Layout.margins: 0
       Layout.topMargin: connectionInformation.visible ? 10 : connectionInformation.childrenRect.height
       spacing: 2
-      visible: !connectionInformation.visible
+      visible: connectionOnly || !connectionInformation.visible
 
       ScrollView {
         Layout.fillWidth: true
@@ -182,7 +187,7 @@ Page {
       Layout.fillHeight: true
       Layout.margins: 10
       Layout.topMargin: 0
-      visible: connectionInformation.visible
+      visible: !connectionOnly && connectionInformation.visible
       clip: true
       interactive: false
 
@@ -461,7 +466,7 @@ Page {
                           break;
                         case QFieldCloudProject.Downloading:
                           if (PackagingStatus === QFieldCloudProject.PackagingBusyStatus) {
-                            status = qsTr('QFieldCloud is packaging the latest data just for you; this might take some time, please hold tight');
+                            status = qsTr('Apropria Cloud is packaging the latest data just for you; this might take some time, please hold tight');
                           } else {
                             if (PackagingStatus === QFieldCloudProject.PackagingFinishedStatus || DownloadProgress > 0.0) {
                               if (DownloadSize > 0) {
@@ -470,7 +475,7 @@ Page {
                                 status = qsTr('Downloading, %1% fetched').arg(Math.round(DownloadProgress * 100));
                               }
                             } else {
-                              status = qsTr('Reaching out to QFieldCloud to download project');
+                              status = qsTr('Reaching out to Apropria Cloud to download project');
                             }
                           }
                           break;
@@ -948,7 +953,7 @@ Page {
       if (requestedProjectDetails != "") {
         requestedProjectDetails = "";
         if (hasError) {
-          displayToast(qsTr("QFieldCloud project details fetching failed"));
+          displayToast(qsTr("Apropria Cloud project details fetching failed"));
         } else {
           projectDetails.cloudProject = cloudProjectsModel.findProject(projectId);
           projectsSwipeView.currentIndex = 1;
@@ -966,6 +971,7 @@ Page {
   }
 
   function prepareProjectRequest(details) {
+    connectionOnly = false;
     if (details.url !== undefined && details.url !== cloudConnection.url) {
       cloudConnection.url = details.url;
     }
@@ -982,6 +988,15 @@ Page {
 
   function prepareCloudScreen() {
     if (visible) {
+      if (connectionOnly) {
+        projectsSwipeView.visible = false;
+        connectionSettings.visible = true;
+        if (cloudConnection.status === QFieldCloudConnection.Disconnected && (cloudConnection.hasToken || cloudConnection.hasProviderConfiguration)) {
+          cloudConnection.login();
+        }
+        cloudConnection.getServerInformation();
+        return;
+      }
       switch (cloudConnection.status) {
       case QFieldCloudConnection.Disconnected:
         if (cloudConnection.hasToken || cloudConnection.hasProviderConfiguration) {

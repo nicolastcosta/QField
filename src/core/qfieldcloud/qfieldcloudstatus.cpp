@@ -116,18 +116,18 @@ void QFieldCloudStatus::fetchStatus()
     }
     else
     {
-      QgsMessageLog::logMessage( QStringLiteral( "QFieldCloud status check failed: %1" ).arg( rawReply->errorString() ), QStringLiteral( "QFieldCloud" ), Qgis::MessageLevel::Warning );
+      QgsMessageLog::logMessage( QStringLiteral( "Apropria Cloud status check failed: %1" ).arg( rawReply->errorString() ), QStringLiteral( "Apropria Cloud" ), Qgis::MessageLevel::Warning );
 
       if ( rawReply->error() == QNetworkReply::HostNotFoundError )
       {
         mHasProblem = true;
         mStatusType = StatusType::Incident;
-        mStatusMessage = tr( "QFieldCloud server is not reachable" );
+        mStatusMessage = tr( "Apropria Cloud server is not reachable" );
         mDetailsMessage = tr( "The server at %1 could not be reached. Please check your internet connection." ).arg( mUrl );
 
-        if ( mStatusPageUrl.isEmpty() && mUrl == QStringLiteral( "https://app.qfield.cloud" ) )
+        if ( mStatusPageUrl.isEmpty() && mUrl == QStringLiteral( "https://cloud.appropria.com.br" ) )
         {
-          mStatusPageUrl = QStringLiteral( "https://status.qfield.cloud" );
+          mStatusPageUrl = QStringLiteral( "https://cloud.appropria.com.br" );
         }
 
         emit statusUpdated();
@@ -185,14 +185,14 @@ void QFieldCloudStatus::parseStatusResponse( const QByteArray &data )
 
     if ( hasMaintenance )
     {
-      messages << tr( "QFieldCloud is under maintenance" );
+      messages << tr( "Apropria Cloud is under maintenance" );
       details << mMaintenanceMessage;
       mStatusType = StatusType::Maintenance;
     }
 
     if ( databaseDegraded || storageDegraded )
     {
-      messages << tr( "QFieldCloud service is degraded" );
+      messages << tr( "Apropria Cloud service is degraded" );
       mStatusType = StatusType::Degraded;
     }
 

@@ -721,7 +721,7 @@ bool MultiFeatureListModelBase::mergeSelection()
     const bool wasEditing = vlayer->editBuffer();
     if ( !wasEditing && !vlayer->startEditing() )
     {
-      QgsMessageLog::logMessage( tr( "Cannot start editing" ), "QField", Qgis::Warning );
+      QgsMessageLog::logMessage( tr( "Cannot start editing" ), "Apropria", Qgis::Warning );
       return false;
     }
 
@@ -754,7 +754,7 @@ bool MultiFeatureListModelBase::mergeSelection()
     {
       if ( !vlayer->rollBack() )
       {
-        QgsMessageLog::logMessage( tr( "Cannot rollback layer changes in layer %1" ).arg( vlayer->name() ), "QField", Qgis::Critical );
+        QgsMessageLog::logMessage( tr( "Cannot rollback layer changes in layer %1" ).arg( vlayer->name() ), "Apropria", Qgis::Critical );
       }
     }
   }
@@ -776,7 +776,7 @@ bool MultiFeatureListModelBase::deleteSelection()
   const bool wasEditing = vlayer->editBuffer();
   if ( !wasEditing && !vlayer->startEditing() )
   {
-    QgsMessageLog::logMessage( tr( "Cannot start editing" ), "QField", Qgis::Warning );
+    QgsMessageLog::logMessage( tr( "Cannot start editing" ), "Apropria", Qgis::Warning );
     return false;
   }
 
@@ -799,7 +799,7 @@ bool MultiFeatureListModelBase::deleteSelection()
   {
     if ( !vlayer->rollBack() )
     {
-      QgsMessageLog::logMessage( tr( "Cannot rollback layer changes in layer %1" ).arg( vlayer->name() ), "QField", Qgis::Critical );
+      QgsMessageLog::logMessage( tr( "Cannot rollback layer changes in layer %1" ).arg( vlayer->name() ), "Apropria", Qgis::Critical );
     }
   }
 
@@ -865,7 +865,7 @@ bool MultiFeatureListModelBase::moveSelection( const double x, const double y, c
   const bool wasEditing = vlayer->editBuffer();
   if ( !wasEditing && !vlayer->startEditing() )
   {
-    QgsMessageLog::logMessage( tr( "Cannot start editing" ), "QField", Qgis::Warning );
+    QgsMessageLog::logMessage( tr( "Cannot start editing" ), "Apropria", Qgis::Warning );
     return false;
   }
 
@@ -913,7 +913,7 @@ bool MultiFeatureListModelBase::moveSelection( const double x, const double y, c
     isSuccess = vlayer->changeGeometry( pair.second.id(), geom );
     if ( !isSuccess )
     {
-      QgsMessageLog::logMessage( tr( "Cannot change geometry of feature %1 in %2" ).arg( pair.second.id() ).arg( vlayer->name() ), "QField", Qgis::Critical );
+      QgsMessageLog::logMessage( tr( "Cannot change geometry of feature %1 in %2" ).arg( pair.second.id() ).arg( vlayer->name() ), "Apropria", Qgis::Critical );
       break;
     }
     pair.second.setGeometry( geom );
@@ -929,7 +929,7 @@ bool MultiFeatureListModelBase::moveSelection( const double x, const double y, c
   {
     if ( !vlayer->rollBack() )
     {
-      QgsMessageLog::logMessage( tr( "Cannot rollback layer changes in layer %1" ).arg( vlayer->name() ), "QField", Qgis::Critical );
+      QgsMessageLog::logMessage( tr( "Cannot rollback layer changes in layer %1" ).arg( vlayer->name() ), "Apropria", Qgis::Critical );
     }
   }
 
@@ -945,7 +945,7 @@ bool MultiFeatureListModelBase::rotateSelection( const double angle )
   const bool wasEditing = vlayer->editBuffer();
   if ( !wasEditing && !vlayer->startEditing() )
   {
-    QgsMessageLog::logMessage( tr( "Cannot start editing" ), "QField", Qgis::Warning );
+    QgsMessageLog::logMessage( tr( "Cannot start editing" ), "Apropria", Qgis::Warning );
     return false;
   }
 
@@ -958,7 +958,7 @@ bool MultiFeatureListModelBase::rotateSelection( const double angle )
     isSuccess = vlayer->changeGeometry( pair.second.id(), geom );
     if ( !isSuccess )
     {
-      QgsMessageLog::logMessage( tr( "Cannot change geometry of feature %1 in %2" ).arg( pair.second.id() ).arg( vlayer->name() ), "QField", Qgis::Critical );
+      QgsMessageLog::logMessage( tr( "Cannot change geometry of feature %1 in %2" ).arg( pair.second.id() ).arg( vlayer->name() ), "Apropria", Qgis::Critical );
       break;
     }
   }
@@ -972,7 +972,7 @@ bool MultiFeatureListModelBase::rotateSelection( const double angle )
   {
     if ( !vlayer->rollBack() )
     {
-      QgsMessageLog::logMessage( tr( "Cannot rollback layer changes in layer %1" ).arg( vlayer->name() ), "QField", Qgis::Critical );
+      QgsMessageLog::logMessage( tr( "Cannot rollback layer changes in layer %1" ).arg( vlayer->name() ), "Apropria", Qgis::Critical );
     }
   }
 

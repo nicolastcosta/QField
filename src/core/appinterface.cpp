@@ -387,12 +387,12 @@ bool AppInterface::isAuthenticationConfigurationAvailable( const QString &id ) c
 
 void AppInterface::logMessage( const QString &message )
 {
-  QgsMessageLog::logMessage( message, QStringLiteral( "QField" ) );
+  QgsMessageLog::logMessage( message, QStringLiteral( "Apropria" ) );
 }
 
 void AppInterface::logRuntimeProfiler()
 {
-  QgsMessageLog::logMessage( QgsApplication::profiler()->asText(), QStringLiteral( "QField" ) );
+  QgsMessageLog::logMessage( QgsApplication::profiler()->asText(), QStringLiteral( "Apropria" ) );
 }
 
 void AppInterface::sendLog( const QString &message, const QString &cloudUser )

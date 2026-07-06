@@ -166,6 +166,11 @@ void QFieldCloudProjectsModel::refreshProjectsList( bool shouldResetModel, int p
   {
     case QFieldCloudConnection::ConnectionStatus::LoggedIn:
     {
+      if ( !mCloudConnection->isReachable() )
+      {
+        break;
+      }
+
       const QString url = QStringLiteral( "/api/v1/projects/" );
       QVariantMap params;
       params["limit"] = QString::number( mProjectsPerFetch );

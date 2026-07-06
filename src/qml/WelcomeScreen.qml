@@ -22,12 +22,17 @@ Page {
   signal showSettings
   signal showProjectCreationScreen
 
+  property string projectToRemovePath: ""
+  property string projectToRemoveTitle: ""
+  property string projectToRemoveId: ""
+  property int projectToRemoveType: RecentProjectListModel.LocalProject
+
   visible: false
   focus: visible
 
   Settings {
     id: registry
-    category: 'QField'
+    category: 'Apropria'
 
     property string baseMapProject: ''
     property string defaultProject: ''
@@ -84,6 +89,7 @@ Page {
 
         property real pressedValue: -1
 
+        visible: false
         Layout.margins: 6
         Layout.topMargin: 14 + mainWindow.sceneTopMargin
         Layout.bottomMargin: 6
@@ -451,7 +457,7 @@ Page {
 
       Text {
         id: welcomeText
-        visible: !feedbackView.visible
+        visible: false
         Layout.leftMargin: 6
         Layout.rightMargin: 6
         Layout.topMargin: 2
@@ -481,72 +487,197 @@ Page {
           width: parent.width - 12
           spacing: 12
 
-          GridLayout {
+          RowLayout {
             Layout.fillWidth: true
-            columns: 3
-            rows: 2
+            Layout.topMargin: 10
 
-            Repeater {
-              id: actionsRepeater
-              model: [
-                {
-                  "icon": Theme.getThemeVectorIcon("ic_cloud_active_24dp"),
-                  "iconColor": Theme.cloudColor,
-                  "action": function () {
-                    showQFieldCloudScreen();
+            Item {
+              Layout.fillWidth: true
+            }
+
+            QfToolButton {
+              visible: cloudConnection.status === QFieldCloudConnection.LoggedIn
+              enabled: cloudConnection.state === QFieldCloudConnection.Idle && cloudProjectsModel.busyProjectIds.length === 0
+              iconSource: Theme.getThemeVectorIcon("refresh_24dp")
+              iconColor: Theme.mainColor
+              bgcolor: "transparent"
+              round: true
+
+              onClicked: {
+                cloudProjectsModel.refreshProjectsList(true);
+              }
+            }
+          }
+
+          Rectangle {
+            Layout.fillWidth: true
+            Layout.preferredHeight: cloudProjectsTable.height
+            color: "transparent"
+
+            ListView {
+              id: cloudProjectsTable
+
+              model: QFieldCloudProjectsFilterModel {
+                projectsModel: cloudProjectsModel
+                showLocalOnly: cloudConnection.status !== QFieldCloudConnection.LoggedIn
+                showInValidProjects: settings ? settings.valueBool("/QField/showInvalidProjects", false) : false
+              }
+
+              width: parent.width
+              height: contentItem.childrenRect.height
+              spacing: 4
+              interactive: false
+
+              delegate: Rectangle {
+                id: cloudProjectDelegate
+
+                property bool isPressed: false
+                property string projectId: Id
+                property string projectLocalPath: LocalPath
+
+                width: cloudProjectsTable.width
+                height: cloudProjectLine.height
+                color: Theme.controlBackgroundAlternateColor
+                border.color: Theme.controlBorderColor
+                border.width: 1
+                radius: 10
+
+                ProgressBar {
+                  anchors {
+                    left: parent.left
+                    right: parent.right
+                    bottom: parent.bottom
+                    leftMargin: 8
+                    rightMargin: 8
                   }
-                },
-                {
-                  "icon": Theme.getThemeVectorIcon("ic_folder_open_black_24dp"),
-                  "iconColor": Theme.mainColor,
-                  "action": function () {
-                    platformUtilities.requestStoragePermission();
-                    showLocalDataPicker();
+                  height: 4
+                  indeterminate: PackagingStatus !== QFieldCloudProject.PackagingFinishedStatus && DownloadProgress === 0.0
+                  value: DownloadProgress
+                  visible: Status === QFieldCloudProject.ProjectStatus.Downloading
+                  z: 1
+                }
+
+                Row {
+                  id: cloudProjectLine
+                  width: parent.width
+                  leftPadding: 8
+                  rightPadding: 4
+                  topPadding: 6
+                  bottomPadding: 6
+                  spacing: 4
+
+                  ParameterizedImage {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 40
+                    height: 40
+                    strokeColor: Theme.mainColor
+                    parameters: {
+                      "cloud": Theme.cloudColor
+                    }
+                    source: LocalPath === "" ? Theme.getThemeVectorIcon("ic_cloud_project_download_param_48dp") : Theme.getThemeVectorIcon("ic_cloud_project_param_48dp")
+                    opacity: Status === QFieldCloudProject.ProjectStatus.Downloading ? 0.4 : 1
                   }
-                },
-                {
-                  "icon": Theme.getThemeVectorIcon("ic_add_white_24dp"),
-                  "iconColor": Theme.mainColor,
-                  "action": function () {
-                    showProjectCreationScreen();
+
+                  ColumnLayout {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: cloudProjectDelegate.width - 104
+                    spacing: 2
+
+                    Text {
+                      Layout.fillWidth: true
+                      text: Name
+                      font.pointSize: Theme.tipFont.pointSize
+                      color: Theme.mainTextColor
+                      opacity: cloudProjectDelegate.isPressed ? 0.8 : 1
+                      wrapMode: Text.WordWrap
+                    }
+
+                    Text {
+                      Layout.fillWidth: true
+                      text: {
+                        if (Status === QFieldCloudProject.ProjectStatus.Downloading) {
+                          if (DownloadProgress > 0.0) {
+                            return qsTr("Downloading, %1% fetched").arg(Math.round(DownloadProgress * 100));
+                          }
+                          return qsTr("Reaching out to Apropria Cloud to download project");
+                        }
+                        return Owner;
+                      }
+                      font.pointSize: Theme.tipFont.pointSize - 2
+                      color: Theme.secondaryTextColor
+                      wrapMode: Text.WordWrap
+                    }
+                  }
+
+                  QfToolButton {
+                    id: cloudProjectDownloadButton
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 48
+                    height: 48
+                    visible: LocalPath === ""
+                    iconSource: Status === QFieldCloudProject.ProjectStatus.Downloading ? Theme.getThemeVectorIcon("ic_clear_white_24dp") : Theme.getThemeVectorIcon("ic_download_white_24dp")
+                    iconColor: Status === QFieldCloudProject.ProjectStatus.Downloading ? Theme.mainTextColor : Theme.mainColor
+                    bgcolor: "transparent"
+                    round: true
+
+                    onClicked: {
+                      if (Status === QFieldCloudProject.ProjectStatus.Downloading) {
+                        cloudProjectsModel.projectCancelDownload(Id);
+                      } else {
+                        cloudProjectsModel.projectPackageAndDownload(Id);
+                      }
+                    }
+                  }
+
+                  QfToolButton {
+                    id: cloudProjectDeleteButton
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 48
+                    height: 48
+                    visible: LocalPath !== ""
+                    iconSource: Theme.getThemeVectorIcon("ic_delete_forever_white_24dp")
+                    iconColor: Theme.mainTextColor
+                    bgcolor: "transparent"
+                    round: true
+
+                    onClicked: {
+                      requestProjectRemoval(Id, LocalPath, Name, RecentProjectListModel.CloudProject);
+                    }
                   }
                 }
-              ]
 
-              delegate: QfToolButton {
-                Layout.alignment: Qt.AlignHCenter
-                Layout.preferredWidth: Math.min(mainWindow.height / 4, welcomeActions.width / actionsRepeater.count / 1.5)
-                Layout.preferredHeight: Layout.preferredWidth
-                icon.width: width / 2.2
-                icon.height: height / 2.2
-                bgcolor: Theme.controlBackgroundAlternateColor
-                round: false
-                roundborder: true
-                iconSource: modelData.icon
-                iconColor: modelData.iconColor
-                smooth: true
-                onClicked: modelData.action()
+                MouseArea {
+                  anchors.fill: parent
+                  anchors.rightMargin: cloudProjectDownloadButton.visible || cloudProjectDeleteButton.visible ? 48 : 0
+
+                  onClicked: {
+                    if (cloudProjectDelegate.projectLocalPath !== "") {
+                      iface.loadFile(cloudProjectDelegate.projectLocalPath);
+                    }
+                  }
+                  onPressed: cloudProjectDelegate.isPressed = true
+                  onCanceled: cloudProjectDelegate.isPressed = false
+                  onReleased: cloudProjectDelegate.isPressed = false
+                }
               }
             }
+          }
 
-            Repeater {
-              model: [qsTr("QFieldCloud\nprojects"), qsTr("Local projects and\n datasets"), qsTr("Create new\nproject")]
-
-              delegate: Text {
-                Layout.preferredWidth: welcomeActions.width / 3
-                text: modelData
-                horizontalAlignment: Text.AlignHCenter
-                wrapMode: Text.WordWrap
-                color: Theme.mainTextColor
-                font: Theme.tipFont
-              }
-            }
+          Label {
+            visible: cloudProjectsTable.count === 0
+            Layout.fillWidth: true
+            padding: 10
+            text: cloudConnection.status === QFieldCloudConnection.LoggedIn ? qsTr("No cloud projects found.") : qsTr("Connect to Apropria Cloud to see projects available for download.")
+            font: Theme.tipFont
+            color: Theme.secondaryTextColor
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.WordWrap
           }
 
           Text {
             id: recentText
             visible: table.count > 0
-            text: qsTr("Recent Projects")
+            text: qsTr("Local projects and datasets")
             font.pointSize: Theme.tipFont.pointSize
             font.bold: true
             color: Theme.mainTextColor
@@ -613,6 +744,23 @@ Page {
                   return '';
                 }
                 projectTitle.text: ProjectTitle
+                QfToolButton {
+                  anchors {
+                    top: parent.top
+                    right: parent.right
+                    margins: 8
+                  }
+                  width: 44
+                  height: 44
+                  iconSource: Theme.getThemeVectorIcon('ic_delete_forever_white_24dp')
+                  iconColor: Theme.mainTextColor
+                  bgcolor: Qt.hsla(Theme.mainBackgroundColor.hslHue, Theme.mainBackgroundColor.hslSaturation, Theme.mainBackgroundColor.hslLightness, Theme.darkTheme ? 0.65 : 0.85)
+                  round: true
+
+                  onClicked: {
+                    requestProjectRemoval("", path, projectTitle.text, type);
+                  }
+                }
                 projectNote: {
                   var notes = [];
                   if (index == 0) {
@@ -637,6 +785,7 @@ Page {
               MouseArea {
                 property Item pressedItem
                 anchors.fill: parent
+                anchors.rightMargin: 54
                 onClicked: mouse => {
                   var item = table.itemAt(mouse.x, mouse.y);
                   if (item) {
@@ -826,22 +975,127 @@ Page {
   }
 
   QfToolButton {
-    id: exitButton
-    visible: (Qt.platform.os === "ios" || Qt.platform.os === "android" || mainWindow.sceneBorderless)
+    id: welcomeMenuButton
     anchors {
       top: parent.top
       right: parent.right
       topMargin: mainWindow.sceneTopMargin + 4
       rightMargin: mainWindow.sceneRightMargin + 4
     }
-    iconSource: Theme.getThemeVectorIcon('ic_shutdown_24dp')
+    iconSource: Theme.getThemeVectorIcon('ic_person_white_24dp')
     iconColor: Theme.mainTextColor
     bgcolor: "transparent"
     round: true
 
     onClicked: {
-      mainWindow.closeAlreadyRequested = true;
-      mainWindow.close();
+      welcomeMenu.open();
+    }
+  }
+
+  QfMenu {
+    id: welcomeMenu
+    x: parent.width - width - mainWindow.sceneRightMargin - 4
+
+    topMargin: mainWindow.sceneTopMargin
+    bottomMargin: mainWindow.sceneBottomMargin
+
+    MenuItem {
+      text: qsTr("Login")
+      font: Theme.defaultFont
+      height: 48
+      leftPadding: Theme.menuItemLeftPadding
+      icon.source: Theme.getThemeVectorIcon("ic_login_24dp")
+
+      onTriggered: {
+        showQFieldCloudScreen();
+      }
+    }
+
+    MenuItem {
+      text: qsTr("Local projects and\n datasets").replace(/\s+/g, " ")
+      enabled: false
+      font: Theme.defaultFont
+      height: 48
+      leftPadding: Theme.menuItemLeftPadding
+      icon.source: Theme.getThemeVectorIcon("ic_folder_open_black_24dp")
+
+      onTriggered: {
+        platformUtilities.requestStoragePermission();
+        showLocalDataPicker();
+      }
+    }
+
+    MenuItem {
+      text: qsTr("Create new\nproject").replace(/\s+/g, " ")
+      enabled: false
+      font: Theme.defaultFont
+      height: 48
+      leftPadding: Theme.menuItemLeftPadding
+      icon.source: Theme.getThemeVectorIcon("ic_add_white_24dp")
+
+      onTriggered: {
+        showProjectCreationScreen();
+      }
+    }
+
+    MenuSeparator {
+      width: parent.width
+    }
+
+    MenuItem {
+      text: qsTr("Exit")
+      font: Theme.defaultFont
+      height: 48
+      leftPadding: Theme.menuItemLeftPadding
+      icon.source: Theme.getThemeVectorIcon("ic_shutdown_24dp")
+
+      onTriggered: {
+        mainWindow.closeAlreadyRequested = true;
+        mainWindow.close();
+      }
+    }
+  }
+
+  QfDialog {
+    id: confirmRemoveDialog
+    parent: mainWindow.contentItem
+    title: qsTr("Delete project")
+
+    Label {
+      width: parent.width
+      wrapMode: Text.WordWrap
+      text: qsTr("Are you sure you want to delete `%1`?").arg(welcomeScreen.projectToRemoveTitle)
+    }
+
+    onAccepted: {
+      let removed = false;
+      if (welcomeScreen.projectToRemoveType === RecentProjectListModel.CloudProject) {
+        cloudProjectsModel.removeLocalProject(welcomeScreen.projectToRemoveId);
+        welcomeScreen.model.removeRecentProject(welcomeScreen.projectToRemovePath);
+        removed = true;
+      } else if (welcomeScreen.projectToRemoveType === RecentProjectListModel.LinkProject) {
+        welcomeScreen.model.removeRecentProject(welcomeScreen.projectToRemovePath);
+        removed = true;
+      } else {
+        const results = FileUtils.deleteFiles([welcomeScreen.projectToRemovePath]);
+        if (!results[welcomeScreen.projectToRemovePath]) {
+          displayToast(qsTr("Failed to delete project"), 'error');
+        } else {
+          welcomeScreen.model.removeRecentProject(welcomeScreen.projectToRemovePath);
+          displayToast(qsTr("Project deleted successfully"));
+          removed = true;
+        }
+      }
+      welcomeScreen.model.reloadModel();
+      if (removed && welcomeScreen.projectToRemovePath === qgisProject.fileName) {
+        iface.clearProject();
+      }
+      welcomeScreen.clearProjectRemoval();
+    }
+
+    onRejected: {
+      welcomeScreen.clearProjectRemoval();
+      visible = false;
     }
   }
 
@@ -947,6 +1201,21 @@ Page {
     emitterUnicorns.burst(1, x, y);
   }
 
+  function requestProjectRemoval(projectId, projectPath, projectTitle, projectType) {
+    projectToRemoveId = projectId;
+    projectToRemovePath = projectPath;
+    projectToRemoveTitle = projectTitle;
+    projectToRemoveType = projectType;
+    confirmRemoveDialog.open();
+  }
+
+  function clearProjectRemoval() {
+    projectToRemoveId = "";
+    projectToRemovePath = "";
+    projectToRemoveTitle = "";
+    projectToRemoveType = RecentProjectListModel.LocalProject;
+  }
+
   function adjustWelcomeScreen() {
     if (visible) {
       if (firstShown) {
@@ -954,7 +1223,7 @@ Page {
       } else {
         var firstRun = !settings.valueBool("/QField/FirstRunDone", false);
         if (firstRun) {
-          welcomeText.text = qsTr("Welcome to %1.").arg(appName) + (table.count > 0 ? qsTr("First time using this application? Try the sample projects listed below.") : "");
+          welcomeText.text = qsTr("Welcome to %1.").arg(appName);
           settings.setValue("/QField/FirstRunDone", true);
           settings.setValue("/QField/showMapCanvasGuide", true);
         } else {
@@ -976,7 +1245,7 @@ Page {
         var daysToPrompt = 30;
         var runsToPrompt = 5;
         if (runCount >= runsToPrompt && (now - dt) >= (daysToPrompt * 24 * 60 * 60 * 1000)) {
-          if (appName === "QField") {
+          if (appName === "Apropria") {
             feedbackView.visible = true;
           }
           settings.setValue("/QField/FeedbackFormShown", true);

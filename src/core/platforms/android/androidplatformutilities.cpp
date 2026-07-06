@@ -69,7 +69,7 @@ inline void runOnAndroidMainThread( const std::function<void()> &runnable )
 #include <android/log.h>
 #include <jni.h>
 
-const char *const applicationName = "QField";
+const char *const applicationName = "Apropria";
 
 #define GLUE_HELPER( u, v, w, x, y, z ) u##v##w##x##y##z
 #define JNI_FUNCTION_NAME( package_name, class_name, function_name ) GLUE_HELPER( Java_ch_opengis_, package_name, _, class_name, _, function_name )
@@ -99,7 +99,7 @@ void AndroidPlatformUtilities::afterUpdate()
       auto activity = qtAndroidContext();
       if ( activity.isValid() )
       {
-        QJniObject messageJni = QJniObject::fromString( QObject::tr( "Please wait while QField installation finalizes." ) );
+        QJniObject messageJni = QJniObject::fromString( QObject::tr( "Please wait while Apropria installation finalizes." ) );
         activity.callMethod<void>( "showBlockingProgressDialog", "(Ljava/lang/String;)V", messageJni.object<jstring>() );
       }
     } );
@@ -731,7 +731,7 @@ void AndroidPlatformUtilities::uploadPendingAttachments( QFieldCloudConnection *
   QTimer::singleShot( 500, [connection]() {
     if ( connection )
     {
-      qInfo() << "Launching QFieldCloud service...";
+      qInfo() << "Launching Apropria Cloud service...";
       QJniObject::callStaticMethod<void>( "ch/opengis/" APP_PACKAGE_NAME "/QFieldCloudService",
                                           "startQFieldCloudService",
                                           "(Landroid/content/Context;)V",

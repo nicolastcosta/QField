@@ -23,7 +23,7 @@ class NetworkReply;
 /**
  * \ingroup core
  *
- * QFieldCloudStatus fetches the QFieldCloud service status endpoint
+ * QFieldCloudStatus fetches the Apropria Cloud service status endpoint
  * and exposes the health state of the service to QML.
  *
  * It fetches the /api/v1/status/ endpoint once per session and provides
@@ -54,17 +54,17 @@ class QFieldCloudStatus : public QObject
     explicit QFieldCloudStatus( QObject *parent = nullptr );
 
     /**
-     * Returns the base URL of the QFieldCloud server.
+     * Returns the base URL of the Apropria Cloud server.
      */
     QString url() const;
 
     /**
-     * Returns the current status type of the QFieldCloud service.
+     * Returns the current status type of the Apropria Cloud service.
      */
     StatusType statusType() const;
 
     /**
-     * Sets the base URL of the QFieldCloud server and triggers a status fetch.
+     * Sets the base URL of the Apropria Cloud server and triggers a status fetch.
      */
     void setUrl( const QString &url );
 

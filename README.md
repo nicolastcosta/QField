@@ -5,24 +5,24 @@
 [![Release](https://img.shields.io/github/release/opengisch/QField.svg?label=Release)](https://github.com/opengisch/QField/releases)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/8392/badge)](https://www.bestpractices.dev/projects/8392)
 [![Digital Public Good](https://img.shields.io/badge/Digital%20Public%20Good-verified-brightgreen)](https://www.digitalpublicgoods.net/r/qfield)
-[![QFieldCloud](https://img.shields.io/badge/QFieldCloud-GitHub-blue)](https://github.com/opengisch/QFieldCloud)
+[![Apropria Cloud](https://img.shields.io/badge/Apropria%20Cloud-GitHub-blue)](https://github.com/opengisch/QFieldCloud)
 
-# QField for QGIS
+# Apropria for QGIS
 
 A simplified touch-optimized interface for QGIS in the field.
 
-[![Visit QField's homepage](https://github.com/user-attachments/assets/88771ae0-3701-4cf4-8d8c-cd295c0831b1)](https://qfield.org)
+[![Visit Apropria's homepage](https://github.com/user-attachments/assets/88771ae0-3701-4cf4-8d8c-cd295c0831b1)](https://qfield.org)
 
-## 🧭 About QField
+## 🧭 About Apropria
 
-QField works fully offline or connected, and supports seamless synchronization with the optional [**QFieldCloud** platform](https://qfield.cloud) for collaborative field-to-office workflows.
-You can find the open-source QFieldCloud backend on GitHub here: [github.com/opengisch/QFieldCloud](https://github.com/opengisch/QFieldCloud)
+Apropria works fully offline or connected, and supports seamless synchronization with the optional [**Apropria Cloud** platform](https://qfield.cloud) for collaborative field-to-office workflows.
+You can find the open-source Apropria Cloud backend on GitHub here: [github.com/opengisch/QFieldCloud](https://github.com/opengisch/QFieldCloud)
 
-QField is officially recognized as a [Digital Public Good](https://digitalpublicgoods.net/r/qfield) for its contributions to open, inclusive, and sustainable digital development.
+Apropria is officially recognized as a [Digital Public Good](https://digitalpublicgoods.net/r/qfield) for its contributions to open, inclusive, and sustainable digital development.
 
 Explore the full documentation at [docs.qfield.org](https://docs.qfield.org/)
 
-## 📲 Get QField
+## 📲 Get Apropria
 <p align="center">
   <a href="https://play.google.com/store/apps/details?id=ch.opengis.qfield"><img src="https://qfield.org/images/play_store.png" alt="Get it on Google Play" height="60"/></a>
   <a href="https://apps.microsoft.com/detail/xp99h3bcx4bw7f"><img src="https://qfield.org/images/download_windows.png" alt="Get it on Microsoft Store" height="60"/></a>
@@ -44,7 +44,7 @@ Please remember that this is the latest development build and is not meant for p
 
 ## Contribute
 
-QField is an open source project, licensed under the terms of the GPLv2 or later. This means that it is free to use and modify and will stay like that.
+Apropria is an open source project, licensed under the terms of the GPLv2 or later. This means that it is free to use and modify and will stay like that.
 
 We are very happy if this app helps you to get your job done or in whatever creative way you may use it.
 
@@ -59,11 +59,11 @@ If you found it useful, we will be even happier if you could give something back
 
 ## Share
 
-The world loves to hear about the usage of QField, follow us or share your story on your favorite channel
+The world loves to hear about the usage of Apropria, follow us or share your story on your favorite channel
 
 [![share on linkedin](images/icons/linkedin.svg)](https://www.linkedin.com/products/opengisch-qfield/)
-[![share on bluesky](images/icons/bluesky.svg)](https://bsky.app/profile/qfield.bsky.social/share?text=Looking%20for%20a%20good%20tool%20for%20field%20work%20in%20GIS?%20Check%20out%20%23QField!)
-[![share on mastodon](images/icons/mastodon.svg)](https://mastodon.social/share?text=Looking%20for%20a%20good%20tool%20for%20field%20work%20in%20GIS?%20Check%20out%20%23QField!)
+[![share on bluesky](images/icons/bluesky.svg)](https://bsky.app/profile/qfield.bsky.social/share?text=Looking%20for%20a%20good%20tool%20for%20field%20work%20in%20GIS?%20Check%20out%20%23Apropria!)
+[![share on mastodon](images/icons/mastodon.svg)](https://mastodon.social/share?text=Looking%20for%20a%20good%20tool%20for%20field%20work%20in%20GIS?%20Check%20out%20%23Apropria!)
 [![share on X](images/icons/twitter-x.svg)](https://x.com/QFieldForQGIS)
 
 ## Development

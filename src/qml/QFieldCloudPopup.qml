@@ -29,7 +29,7 @@ Popup {
     anchors.fill: parent
 
     header: QfPageHeader {
-      title: qsTr('QFieldCloud')
+      title: qsTr('Apropria Cloud')
 
       showBackButton: true
       showCancelButton: false
@@ -155,7 +155,7 @@ Popup {
           visible: cloudProjectsModel.currentProjectId != '' && cloudProjectsModel.currentProject && cloudProjectsModel.currentProjectId !== cloudProjectsModel.currentProject.id
           font: Theme.tipFont
           color: Theme.secondaryTextColor
-          text: qsTr('This QFieldCloud project was first downloaded with another cloud account. Please sign in with the original account for this project to use the QFieldCloud functionality.')
+          text: qsTr('This Apropria Cloud project was first downloaded with another cloud account. Please sign in with the original account for this project to use the Apropria Cloud functionality.')
 
           wrapMode: Text.WordWrap
           horizontalAlignment: Text.AlignHCenter
@@ -192,7 +192,7 @@ Popup {
             switch (status) {
             case QFieldCloudProject.Downloading:
               if (packagingStatus === QFieldCloudProject.PackagingBusyStatus) {
-                return qsTr('QFieldCloud is packaging the latest data just for you; this might take some time, please hold tight');
+                return qsTr('Apropria Cloud is packaging the latest data just for you; this might take some time, please hold tight');
               } else {
                 if (packagingStatus === QFieldCloudProject.PackagingFinishedStatus || downloadProgress > 0.0) {
                   if (downloadBytesTotal > 0) {
@@ -201,7 +201,7 @@ Popup {
                     return qsTr('Downloading, %1% fetched').arg(Math.round(downloadProgress * 100));
                   }
                 } else {
-                  return qsTr('Reaching out to QFieldCloud to download project');
+                  return qsTr('Reaching out to Apropria Cloud to download project');
                 }
               }
             case QFieldCloudProject.Pushing:
@@ -209,7 +209,7 @@ Popup {
               case QFieldCloudProject.DeltaFileLocalStatus:
                 return qsTr('Pushing changes, %1%…').arg(Math.round(cloudProjectsModel.currentProject.pushDeltaProgress * 100));
               default:
-                return qsTr('QFieldCloud is applying the latest pushed changes. This might take some time, please hold tight…');
+                return qsTr('Apropria Cloud is applying the latest pushed changes. This might take some time, please hold tight…');
               }
             default:
               '';
@@ -351,7 +351,7 @@ Popup {
             Layout.bottomMargin: 20
             font: Theme.tipFont
             color: Theme.mainTextColor
-            text: cloudProjectsModel.isCreating || (cloudProjectCreationConnection.target && cloudProjectCreationConnection.target.status === QFieldCloudProject.Uploading) ? qsTr('Uploading the current project to QFieldCloud.') : qsTr('The current project is not stored on QFieldCloud.')
+            text: cloudProjectsModel.isCreating || (cloudProjectCreationConnection.target && cloudProjectCreationConnection.target.status === QFieldCloudProject.Uploading) ? qsTr('Uploading the current project to Apropria Cloud.') : qsTr('The current project is not stored on Apropria Cloud.')
             wrapMode: Text.WordWrap
             horizontalAlignment: Text.AlignHCenter
           }
@@ -384,7 +384,7 @@ Popup {
             Layout.fillWidth: true
             font: Theme.tipFont
             color: Theme.secondaryTextColor
-            text: qsTr('Storing projects on QFieldCloud offers seamless synchronization, offline editing, and team management.<br><br>') + ' <a href="https://qfield.cloud/">' + qsTr('Learn more about QFieldCloud') + '</a>.'
+            text: qsTr('Storing projects on Apropria Cloud offers seamless synchronization, offline editing, and team management.<br><br>') + ' <a href="https://qfield.cloud/">' + qsTr('Learn more about Apropria Cloud') + '</a>.'
             textFormat: Text.RichText
             wrapMode: Text.WordWrap
             horizontalAlignment: Text.AlignHCenter
@@ -437,7 +437,7 @@ Popup {
             font: Theme.tipFont
             color: Theme.secondaryTextColor
             visible: cloudProjectsModel.layerObserver.deltaFileWrapper && !cloudProjectsModel.layerObserver.deltaFileWrapper.hasError
-            text: qsTr('Synchronize the whole project with all modified features and download the freshly updated project with all the applied changes from QFieldCloud.')
+            text: qsTr('Synchronize the whole project with all modified features and download the freshly updated project with all the applied changes from Apropria Cloud.')
             wrapMode: Text.WordWrap
             horizontalAlignment: Text.AlignHCenter
             Layout.bottomMargin: 20

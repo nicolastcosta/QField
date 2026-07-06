@@ -762,7 +762,7 @@ bool QgisMobileapp::loadProjectFile( const QString &path, const QString &name )
   QFileInfo fi( path );
   if ( !fi.exists() )
   {
-    QgsMessageLog::logMessage( tr( "Can't load project, file \"%1\" does not exist" ).arg( path ), QStringLiteral( "QField" ), Qgis::Warning );
+    QgsMessageLog::logMessage( tr( "Can't load project, file \"%1\" does not exist" ).arg( path ), QStringLiteral( "Apropria" ), Qgis::Warning );
     return false;
   }
 
@@ -790,7 +790,7 @@ bool QgisMobileapp::loadProjectFile( const QString &path, const QString &name )
 void QgisMobileapp::reloadProjectFile()
 {
   if ( mProjectFilePath.isEmpty() )
-    QgsMessageLog::logMessage( tr( "No project file currently opened" ), QStringLiteral( "QField" ), Qgis::Warning );
+    QgsMessageLog::logMessage( tr( "No project file currently opened" ), QStringLiteral( "Apropria" ), Qgis::Warning );
 
   emit loadProjectTriggered( mProjectFilePath, mProjectFileName );
 }
@@ -799,7 +799,7 @@ void QgisMobileapp::readProjectFile()
 {
   QFileInfo fi( mProjectFilePath );
   if ( !fi.exists() )
-    QgsMessageLog::logMessage( tr( "Can't read project, file \"%1\" does not exist" ).arg( mProjectFilePath ), QStringLiteral( "QField" ), Qgis::Warning );
+    QgsMessageLog::logMessage( tr( "Can't read project, file \"%1\" does not exist" ).arg( mProjectFilePath ), QStringLiteral( "Apropria" ), Qgis::Warning );
 
   QSettings().setValue( QStringLiteral( "QField/lastProjectFilePath" ), mProjectFilePath );
 
@@ -855,7 +855,7 @@ void QgisMobileapp::readProjectFile()
 
   if ( projectLoaded )
   {
-    mProject->writeEntry( QStringLiteral( "QField" ), QStringLiteral( "isDataset" ), false );
+    mProject->writeEntry( QStringLiteral( "Apropria" ), QStringLiteral( "isDataset" ), false );
     if ( !QFileInfo::exists( mProject->homePath() ) )
     {
       // When a custom home path is not available, revert to the project file path
@@ -1076,7 +1076,7 @@ void QgisMobileapp::readProjectFile()
     mProject->setEllipsoid( crs.ellipsoidAcronym() );
     mProject->setTitle( mProjectFileName );
     mProject->setPresetHomePath( fi.absolutePath() );
-    mProject->writeEntry( QStringLiteral( "QField" ), QStringLiteral( "isDataset" ), true );
+    mProject->writeEntry( QStringLiteral( "Apropria" ), QStringLiteral( "isDataset" ), true );
 
     for ( QgsMapLayer *l : std::as_const( rasterLayers ) )
     {
@@ -1285,7 +1285,7 @@ bool QgisMobileapp::print( const QString &layoutName )
       if ( item->type() == QgsLayoutItemRegistry::LayoutLabel && item->id() == QStringLiteral( "Title" ) )
       {
         QgsLayoutItemLabel *labelItem = qobject_cast<QgsLayoutItemLabel *>( item );
-        labelItem->setText( tr( "Map printed on %1 using QField" ).arg( "[%format_date(now(), 'yyyy-MM-dd @ hh:mm')%]" ) );
+        labelItem->setText( tr( "Map printed on %1 using Apropria" ).arg( "[%format_date(now(), 'yyyy-MM-dd @ hh:mm')%]" ) );
       }
     }
     layoutToPrint = templateLayout.get();

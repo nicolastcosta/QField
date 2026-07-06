@@ -144,7 +144,7 @@ const QString LocalFilesModel::getCurrentTitleFromPath( const QString &path ) co
   }
   else if ( path == PlatformUtilities::instance()->applicationDirectory() )
   {
-    return tr( "QField files directory" );
+    return tr( "Apropria files directory" );
   }
   else if ( path == mCreatedProjectsPath )
   {
@@ -248,7 +248,7 @@ void LocalFilesModel::reloadModel()
     const QString applicationDirectory = PlatformUtilities::instance()->applicationDirectory();
     if ( !applicationDirectory.isEmpty() )
     {
-      mItems << LocalFileItem( ItemMetaType::Folder, ItemType::ApplicationFolder, tr( "QField files directory" ), QString(), applicationDirectory );
+      mItems << LocalFileItem( ItemMetaType::Folder, ItemType::ApplicationFolder, tr( "Apropria files directory" ), QString(), applicationDirectory );
     }
 
     const QStringList additionalApplicationDirectories = PlatformUtilities::instance()->additionalApplicationDirectories();

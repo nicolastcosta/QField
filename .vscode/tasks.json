@@ -14,7 +14,7 @@
     {
       "label": "QField: Start Emulator",
       "type": "shell",
-      "command": "& \"$env:ANDROID_SDK_ROOT\\emulator\\emulator.exe\" -avd QField_Pixel_9_API_36",
+      "command": "& \"$env:ANDROID_SDK_ROOT\\emulator\\emulator.exe\" -avd QField_Pixel_9_API_36 -no-snapshot-load -gpu host",
       "isBackground": true,
       "problemMatcher": [],
       "presentation": {
@@ -50,7 +50,7 @@
     {
       "label": "QField: Launch App",
       "type": "shell",
-      "command": "& \"$env:ANDROID_SDK_ROOT\\platform-tools\\adb.exe\" shell am start -n ch.opengis.qfield_debug/.QFieldActivity",
+      "command": "& \"$env:ANDROID_SDK_ROOT\\platform-tools\\adb.exe\" shell am start -n ch.opengis.apropria/.QFieldActivity",
       "problemMatcher": [],
       "presentation": {
         "panel": "dedicated",
@@ -116,8 +116,10 @@
     {
       "label": "QField: Show PID",
       "type": "shell",
-      "command": "& \"$env:ANDROID_SDK_ROOT\\platform-tools\\adb.exe\" shell pidof ch.opengis.qfield_debug",
+      "command": "& \"$env:ANDROID_SDK_ROOT\\platform-tools\\adb.exe\" shell pidof ch.opengis.apropria",
       "problemMatcher": []
     }
   ]
 }
+
+

@@ -24,7 +24,7 @@ QfPopup {
     padding: 5
 
     header: QfPageHeader {
-      title: qsTr("What's new in QField")
+      title: qsTr("What's new in Apropria")
 
       showApplyButton: false
       showCancelButton: false
@@ -104,7 +104,7 @@ QfPopup {
         Layout.fillWidth: true
         icon.source: Theme.getThemeVectorIcon('ic_sponsor_white_24dp')
 
-        text: qsTr('Support QField')
+        text: qsTr('Support Apropria')
         onClicked: Qt.openUrlExternally("https://github.com/sponsors/opengisch")
       }
     }
@@ -132,7 +132,7 @@ QfPopup {
       settings.remove("/QField/isCrashingSslDevice");
     }
     if (settings.valueBool("/QField/isCrashingSslDevice", false) === true) {
-      changelogBody.text = qsTr("Check the latest QField changes on ") + ' <a href="https://github.com/opengisch/qfield/releases">' + qsTr('QField releases page') + '</a>.';
+      changelogBody.text = qsTr("Check the latest Apropria changes on ") + ' <a href="https://github.com/opengisch/qfield/releases">' + qsTr('Apropria releases page') + '</a>.';
       return;
     }
     if (changelogContents.status === ChangelogContents.SuccessStatus || changelogContents.status === ChangelogContents.LoadingStatus)
